@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Carnival Fundraising Thermometers &amp; Pledge Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /**
+     * Configure Tailwind CSS v3 with custom theme tokens mapped to CSS variables
+     * so all four winter carnival themes update surfaces, ink, accents, and shadows live.
+     */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            ledgerBg: 'var(--bg-main)',
+            ledgerSurface: 'var(--bg-surface)',
+            ledgerSubtle: 'var(--bg-subtle)',
+            spruceInk: 'var(--ink-primary)',
+            slatePine: 'var(--ink-secondary)',
+            mutedPine: 'var(--ink-muted)',
+            hairline: 'var(--border-hairline)',
+            berry: 'var(--accent-primary)',
+            berryDark: 'var(--accent-primary-dark)',
+            glacial: 'var(--accent-secondary)',
+            glacialLight: 'var(--accent-secondary-soft)',
+            pledgeAmber: 'var(--pledge-ink)',
+            pledgeSoft: 'var(--pledge-soft)'
+          },
+          boxShadow: {
+            ledger: '0 1px 2px rgba(16, 35, 42, 0.04), 0 10px 24px -12px rgba(16, 35, 42, 0.12)',
+            stage: '0 24px 60px -15px rgba(16, 35, 42, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-main: #F6F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF3F6;
+      --stage-bg: #F3F6F8;
+      --ink-primary: #10232A;
+      --ink-secondary: #486069;
+      --ink-muted: #6E858E;
+      --border-hairline: #D5DFE3;
+      --accent-primary: #A62639;
+      --accent-primary-dark: #861C2C;
+      --accent-fill-top: #C43449;
+      --accent-secondary: #1B6B7A;
+      --accent-secondary-soft: #E6F1F3;
+      --pledge-ink: #9A5B13;
+      --pledge-soft: #FDF5E7;
+      --sprite-color: rgba(16, 35, 42, 0.14);
+      --snow-rgb: 16, 35, 42;
+    }
+
+    body[data-theme="nordic"] {
+      color-scheme: light;
+      --bg-main: #F6F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF3F6;
+      --stage-bg: #F3F6F8;
+      --ink-primary: #10232A;
+      --ink-secondary: #486069;
+      --ink-muted: #6E858E;
+      --border-hairline: #D5DFE3;
+      --accent-primary: #A62639;
+      --accent-primary-dark: #861C2C;
+      --accent-fill-top: #C43449;
+      --accent-secondary: #1B6B7A;
+      --accent-secondary-soft: #E6F1F3;
+      --pledge-ink: #9A5B13;
+      --pledge-soft: #FDF5E7;
+      --sprite-color: rgba(16, 35, 42, 0.14);
+      --snow-rgb: 16, 35, 42;
+    }
+
+    body[data-theme="classic"] {
+      color-scheme: light;
+      --bg-main: #FAF5EB;
+      --bg-surface: #FFFDF8;
+      --bg-subtle: #F2E8D5;
+      --stage-bg: #F6EFE0;
+      --ink-primary: #16243E;
+      --ink-secondary: #465775;
+      --ink-muted: #6F7F9C;
+      --border-hairline: #DDD0B6;
+      --accent-primary: #C82837;
+      --accent-primary-dark: #9D1B28;
+      --accent-fill-top: #E2434F;
+      --accent-secondary: #1D6FA5;
+      --accent-secondary-soft: #E4F1FA;
+      --pledge-ink: #8E5210;
+      --pledge-soft: #FDF2E1;
+      --sprite-color: rgba(22, 36, 62, 0.14);
+      --snow-rgb: 29, 111, 165;
+    }
+
+    body[data-theme="aurora"] {
+      color-scheme: dark;
+      --bg-main: #0A1022;
+      --bg-surface: #111B36;
+      --bg-subtle: #19264B;
+      --stage-bg: #070C1A;
+      --ink-primary: #F2F6FF;
+      --ink-secondary: #B4C4E6;
+      --ink-muted: #7D91BA;
+      --border-hairline: #253661;
+      --accent-primary: #18D2B5;
+      --accent-primary-dark: #109E88;
+      --accent-fill-top: #D946EF;
+      --accent-secondary: #D946EF;
+      --accent-secondary-soft: rgba(217, 70, 239, 0.16);
+      --pledge-ink: #F5BE41;
+      --pledge-soft: rgba(245, 190, 65, 0.15);
+      --sprite-color: rgba(103, 232, 249, 0.17);
+      --snow-rgb: 103, 232, 249;
+    }
+
+    body[data-theme="frost"] {
+      color-scheme: light;
+      --bg-main: #EFF6F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E1EEF2;
+      --stage-bg: #E8F2F5;
+      --ink-primary: #143326;
+      --ink-secondary: #3E5E4F;
+      --ink-muted: #668577;
+      --border-hairline: #C6DCD3;
+      --accent-primary: #1B6B4A;
+      --accent-primary-dark: #124C34;
+      --accent-fill-top: #B8293D;
+      --accent-secondary: #B8293D;
+      --accent-secondary-soft: #FBE6EA;
+      --pledge-ink: #8A5314;
+      --pledge-soft: #FDF3E3;
+      --sprite-color: rgba(20, 51, 38, 0.14);
+      --snow-rgb: 27, 107, 74;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-main);
+      color: var(--ink-primary);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .thermometer-fill,
+    .stage-thermometer-fill {
+      background: linear-gradient(180deg, var(--accent-fill-top) 0%, var(--accent-primary) 55%, var(--accent-primary-dark) 100%);
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    body.snow-disabled #snow-canvas,
+    body.reduced-motion #snow-canvas {
+      display: none;
+    }
+
+    #winter-sprites-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    body.sprites-disabled #winter-sprites-layer {
+      display: none;
+    }
+
+    .winter-sprite {
+      position: absolute;
+      color: var(--sprite-color);
+      transform: rotate(var(--rot, 0deg));
+      pointer-events: none;
+    }
+
+    body.sprites-drift:not(.reduced-motion) .winter-sprite {
+      animation: spriteFloat var(--dur, 13s) ease-in-out infinite alternate;
+    }
+
+    @keyframes spriteFloat {
+      0% {
+        transform: translate3d(0px, 0px, 0px) rotate(var(--rot, 0deg));
+      }
+      100% {
+        transform: translate3d(var(--dx, 6px), var(--dy, -7px), 0px) rotate(calc(var(--rot, 0deg) + var(--drot, 6deg)));
+      }
+    }
+
+    body.reduced-motion .thermometer-fill,
+    body.reduced-motion .stage-thermometer-fill,
+    body.reduced-motion #live-callout,
+    body.reduced-motion * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+
+    body.stage-locked {
+      overflow: hidden;
+    }
+
+    .stage-overlay {
+      display: none;
+    }
+
+    .stage-overlay.open {
+      display: flex;
+    }
+
+    .ledger-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .ledger-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .ledger-scroll::-webkit-scrollbar-thumb {
+      background: rgba(110, 133, 142, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body data-theme="nordic" class="sprites-drift antialiased selection:bg-glacialLight selection:text-spruceInk">
+  <!-- Visible Runtime Error Banner (never leaves a silent white screen) -->
+  <div id="runtime-error-banner" class="hidden fixed top-0 inset-x-0 z-[100] bg-berry text-white px-4 py-3 shadow-ledger">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="min-w-0">
+        <span class="font-mono uppercase text-[11px] font-bold tracking-wider bg-black/20 px-2 py-0.5 rounded mr-2">Runtime Notice</span>
+        <span id="runtime-error-text" class="font-medium break-words">An unexpected error occurred.</span>
+      </div>
+      <button id="dismiss-runtime-error-btn" type="button" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-xs font-semibold shrink-0 cursor-pointer">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Decorative Vector Winter Sprites Layer -->
+  <div id="winter-sprites-layer" aria-hidden="true"></div>
+
+  <!-- Delicate Snowfall Canvas Overlay -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Goal Reached Notice -->
+  <div id="goal-notice" class="hidden fixed bottom-5 right-5 z-40 max-w-sm bg-ledgerSurface border border-glacial/40 rounded-xl shadow-ledger p-4">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider font-semibold text-glacial">Milestone Reached</div>
+        <p id="goal-notice-text" class="text-xs text-spruceInk mt-1 leading-relaxed"></p>
+      </div>
+      <button id="dismiss-goal-notice-btn" type="button" class="text-xs font-semibold text-slatePine hover:text-spruceInk cursor-pointer">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Editorial Masthead -->
+    <header class="border-b border-hairline pb-5 mb-6 flex flex-col gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex items-center gap-2.5 text-xs font-semibold tracking-wider uppercase text-glacial">
+            <svg class="w-4 h-4 text-glacial" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5.636 6.636l12.728 12.728M18.364 6.636L5.636 19.364M8 4.5l4 3 4-3M8 19.5l4-3 4 3" />
+            </svg>
+            <span>Winter Carnival Civic Ledger</span>
+            <span class="text-hairline">|</span>
+            <span id="header-theme-badge" class="text-slatePine font-mono">Nordic Ledger</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-spruceInk leading-tight">
+            Fundraising Thermometers &amp; Pledge Ledger
+          </h1>
+
+          <p class="text-sm text-slatePine leading-relaxed">
+            Manage parallel carnival booths or drives, record immediate payments or future pledges, and project clean thermometers with zero donor names or ledger rows visible on screen.
+          </p>
+        </div>
+
+        <!-- Primary Action Bar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="stage-active-btn"
+            type="button"
+            title="Full-screen projection for active tracker (Shortcut: F)"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-berry hover:bg-berryDark text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span>Project Active</span>
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/15">F</span>
+          </button>
+
+          <button
+            id="stage-all-btn"
+            type="button"
+            title="Full-screen projection grid for all trackers"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-ledgerSurface hover:bg-ledgerSubtle text-spruceInk border border-hairline text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-glacial" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 14a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1v-5zm10 0a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1h-4a1 1 0 01-1-1v-5z" />
+            </svg>
+            <span>Project Grid</span>
+          </button>
+
+          <button
+            id="header-add-tracker-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-spruceInk hover:bg-spruceInk/90 text-ledgerSurface text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add Tracker</span>
+          </button>
+
+          <button
+            id="reset-demo-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg bg-ledgerSurface hover:bg-ledgerSubtle text-slatePine border border-hairline text-xs font-semibold transition cursor-pointer"
+            title="Restore initial sample carnival trackers"
+          >
+            <span>Reset Sample</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top-Level Page Navigation -->
+      <nav aria-label="Primary Views" class="flex items-center justify-between gap-3 flex-wrap pt-1">
+        <div class="inline-flex items-center gap-1 bg-ledgerSurface p-1 rounded-xl border border-hairline shadow-2xs">
+          <button
+            id="nav-page-trackers"
+            type="button"
+            data-page="trackers"
+            class="page-nav-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-spruceInk text-ledgerSurface"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>Trackers</span>
+          </button>
+
+          <button
+            id="nav-page-board"
+            type="button"
+            data-page="board"
+            class="page-nav-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slatePine hover:text-spruceInk"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Board / Grid</span>
+          </button>
+
+          <button
+            id="nav-page-settings"
+            type="button"
+            data-page="settings"
+            class="page-nav-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slatePine hover:text-spruceInk"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </div>
+
+        <div class="text-xs text-slatePine flex items-center gap-2">
+          <span class="font-mono" id="nav-active-summary">Active: Ice Sculpture &amp; Carving</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- PAGE 1: TRACKERS WORKSPACE -->
+    <div id="page-trackers" class="app-page space-y-6">
+      <!-- Tracker Strip & Combined Summary -->
+      <section aria-label="Trackers Selector" class="bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div id="tracker-tabs" class="flex items-center gap-2 overflow-x-auto ledger-scroll pb-1 md:pb-0 flex-1"></div>
+
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button
+              id="toggle-simultaneous-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle text-spruceInk border border-hairline text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+              title="Show all trackers side-by-side in a simultaneous overview strip"
+            >
+              <svg class="w-3.5 h-3.5 text-glacial" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7" />
+              </svg>
+              <span id="simultaneous-toggle-label">Show All Together: On</span>
+            </button>
+
+            <button
+              id="add-tracker-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-spruceInk hover:bg-spruceInk/90 text-ledgerSurface text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>New Tracker</span>
+            </button>
+
+            <button
+              id="delete-tracker-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-ledgerSurface hover:bg-berry/10 text-slatePine hover:text-berry border border-hairline text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+            >
+              <span>Delete</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs text-slatePine">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="font-semibold text-spruceInk uppercase tracking-wider text-[11px]">Portfolio Rollup</span>
+            <span>Projected: <strong id="rollup-projected" class="font-mono text-spruceInk tabular-nums">$0.00</strong></span>
+            <span class="text-hairline">/</span>
+            <span>Goals: <strong id="rollup-goals" class="font-mono text-spruceInk tabular-nums">$0.00</strong></span>
+            <span class="text-hairline">•</span>
+            <span>Paid: <strong id="rollup-paid" class="font-mono text-glacial tabular-nums">$0.00</strong></span>
+            <span class="text-hairline">•</span>
+            <span>Pledges: <strong id="rollup-pledges" class="font-mono text-pledgeAmber tabular-nums">$0.00</strong></span>
+          </div>
+          <div class="font-mono text-[11px] text-mutedPine">
+            <span id="rollup-count">0</span> active trackers
+          </div>
+        </div>
+
+        <!-- Simultaneous Multi-Tracker Strip inside Trackers Workspace -->
+        <div id="simultaneous-trackers-strip" class="mt-4 pt-4 border-t border-hairline">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slatePine">
+              Simultaneous Trackers (Click any card to focus &amp; edit)
+            </span>
+            <button
+              id="jump-to-board-btn"
+              type="button"
+              class="text-xs font-semibold text-glacial hover:underline cursor-pointer"
+            >
+              Open full Board / Grid →
+            </button>
+          </div>
+          <div id="simultaneous-trackers-grid" class="grid gap-3"></div>
+        </div>
+      </section>
+
+      <!-- Main 12-Column Operator Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Active Thermometer & Tracker Configuration (5 cols) -->
+        <section class="lg:col-span-5 bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-glacial font-semibold">Active Thermometer</div>
+              <h2 id="active-tracker-title" class="font-serif text-2xl font-bold text-spruceInk truncate mt-0.5">
+                Ice Sculpture &amp; Carving
+              </h2>
+              <p id="active-tracker-subtitle" class="text-xs text-slatePine truncate mt-0.5">
+                Main plaza snow &amp; ice carving sponsorship
+              </p>
+            </div>
+            <span id="active-rule-pill" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-glacialLight text-glacial shrink-0">
+              Paid + Pledges
+            </span>
+          </div>
+
+          <!-- Primary Headline Readout -->
+          <div class="bg-ledgerBg border border-hairline rounded-xl p-4 flex items-baseline justify-between gap-3">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-slatePine">Current Total</div>
+              <div id="headline-raised" class="font-mono text-2xl sm:text-3xl font-bold text-berry tabular-nums mt-0.5">$0.00</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-slatePine">Goal &amp; Progress</div>
+              <div class="font-mono text-sm font-semibold text-spruceInk tabular-nums mt-1">
+                <span id="headline-goal">$0.00</span> • <span id="headline-pct" class="text-glacial">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thermometer Visual -->
+          <div class="relative w-full h-[320px] bg-ledgerBg border border-hairline rounded-xl flex items-center justify-center px-4 py-5 select-none">
+            <!-- Left Scale & Milestone Ticks -->
+            <div class="absolute left-4 sm:left-6 top-6 bottom-16 flex flex-col justify-between text-[11px] font-mono text-slatePine pointer-events-none">
+              <div class="flex items-center gap-2">
+                <span class="w-9 text-right font-semibold text-spruceInk">100%</span>
+                <span class="w-3 h-px bg-spruceInk/30"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-9 text-right">75%</span>
+                <span class="w-2.5 h-px bg-spruceInk/20"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-9 text-right">50%</span>
+                <span class="w-2.5 h-px bg-spruceInk/20"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-9 text-right">25%</span>
+                <span class="w-2.5 h-px bg-spruceInk/20"></span>
+              </div>
+            </div>
+
+            <!-- Tube & Bulb -->
+            <div class="relative flex flex-col items-center">
+              <div class="relative w-12 h-[206px] rounded-t-full bg-ledgerSurface border-2 border-spruceInk/25 overflow-hidden flex items-end">
+                <!-- Custom Milestone Tick Lines -->
+                <div id="thermometer-milestone-lines" class="absolute inset-0 z-20 pointer-events-none"></div>
+
+                <!-- Berry Crimson Fill -->
+                <div id="thermometer-fill" class="thermometer-fill w-full h-0 relative z-10">
+                  <div class="w-full h-0.5 bg-white/60"></div>
+                </div>
+              </div>
+
+              <!-- Reservoir Bulb -->
+              <div class="-mt-2.5 w-20 h-20 rounded-full bg-berry border-2 border-spruceInk/25 flex items-center justify-center z-20 shadow-xs">
+                <div class="w-14 h-14 rounded-full bg-white/15 flex flex-col items-center justify-center text-white">
+                  <span id="thermometer-bulb-pct" class="font-mono text-xs font-bold leading-none tabular-nums">0%</span>
+                  <span class="text-[9px] uppercase tracking-wider font-semibold text-white/85 mt-1">Goal</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Current Level Callout -->
+            <div class="relative h-[206px] -mt-[54px] w-24 sm:w-28 pointer-events-none">
+              <div id="live-callout" style="bottom: 0%;" class="absolute left-2 transition-all duration-500 ease-out flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-berry ring-4 ring-berry/15"></span>
+                <span id="live-callout-val" class="px-2 py-0.5 rounded bg-ledgerSurface border border-hairline font-mono text-[11px] font-semibold text-spruceInk shadow-2xs whitespace-nowrap tabular-nums">
+                  $0.00
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-metrics Footer -->
+          <div class="grid grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-ledgerBg border border-hairline">
+              <div class="text-[10px] uppercase tracking-wider font-semibold text-glacial">Paid</div>
+              <div id="metric-paid" class="font-mono font-bold text-spruceInk tabular-nums mt-0.5">$0.00</div>
+            </div>
+            <div class="p-3 rounded-lg bg-ledgerBg border border-hairline">
+              <div class="text-[10px] uppercase tracking-wider font-semibold text-pledgeAmber">Will Pay Soon</div>
+              <div id="metric-pledges" class="font-mono font-bold text-spruceInk tabular-nums mt-0.5">$0.00</div>
+            </div>
+            <div class="p-3 rounded-lg bg-ledgerBg border border-hairline">
+              <div class="text-[10px] uppercase tracking-wider font-semibold text-slatePine">Remaining</div>
+              <div id="metric-remaining" class="font-mono font-bold text-spruceInk tabular-nums mt-0.5">$0.00</div>
+            </div>
+          </div>
+
+          <!-- Active Tracker Settings -->
+          <div class="pt-4 border-t border-hairline space-y-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slatePine">Thermometer Configuration</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label for="cfg-title" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Drive Name</label>
+                <input
+                  id="cfg-title"
+                  type="text"
+                  maxlength="80"
+                  class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm font-medium text-spruceInk focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                />
+              </div>
+              <div>
+                <label for="cfg-currency" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Currency</label>
+                <input
+                  id="cfg-currency"
+                  type="text"
+                  maxlength="5"
+                  class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm font-mono text-spruceInk focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="cfg-subtitle" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Booth / Note</label>
+              <input
+                id="cfg-subtitle"
+                type="text"
+                maxlength="120"
+                class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm text-spruceInk focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cfg-goal" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Target Goal</label>
+                <input
+                  id="cfg-goal"
+                  type="number"
+                  min="1"
+                  step="any"
+                  class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm font-mono text-spruceInk tabular-nums focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                />
+              </div>
+              <div>
+                <label for="cfg-rule" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Thermometer Rule</label>
+                <select
+                  id="cfg-rule"
+                  class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm font-medium text-spruceInk focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                >
+                  <option value="all">Paid + Will Pay Soon</option>
+                  <option value="paid">Paid Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="cfg-milestones" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">
+                Milestone Markers (comma-separated amounts)
+              </label>
+              <input
+                id="cfg-milestones"
+                type="text"
+                placeholder="e.g. 500, 1000, 1500"
+                class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm font-mono text-spruceInk focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-goal-preset="1000" class="goal-preset-btn px-2.5 py-1 rounded bg-ledgerBg hover:bg-ledgerSubtle border border-hairline font-mono text-[11px] text-slatePine transition cursor-pointer">1k</button>
+                <button type="button" data-goal-preset="2500" class="goal-preset-btn px-2.5 py-1 rounded bg-ledgerBg hover:bg-ledgerSubtle border border-hairline font-mono text-[11px] text-slatePine transition cursor-pointer">2.5k</button>
+                <button type="button" data-goal-preset="5000" class="goal-preset-btn px-2.5 py-1 rounded bg-ledgerBg hover:bg-ledgerSubtle border border-hairline font-mono text-[11px] text-slatePine transition cursor-pointer">5k</button>
+                <button type="button" data-goal-preset="10000" class="goal-preset-btn px-2.5 py-1 rounded bg-ledgerBg hover:bg-ledgerSubtle border border-hairline font-mono text-[11px] text-slatePine transition cursor-pointer">10k</button>
+              </div>
+              <button
+                id="save-config-btn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-lg bg-glacial hover:bg-glacial/90 text-white text-xs font-semibold transition cursor-pointer"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Entry Form & Private Pledge Ledger (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Record Entry Form -->
+          <section class="bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-6">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="text-[11px] font-mono uppercase tracking-wider text-glacial font-semibold">Back-End Intake</div>
+                <h2 class="font-serif text-xl font-bold text-spruceInk mt-0.5">Record Payment or Pledge</h2>
+              </div>
+              <span class="text-[11px] text-slatePine">Instant thermometer update</span>
+            </div>
+
+            <form id="entry-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-5">
+                  <label for="entry-name" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Donor / Source Name</label>
+                  <input
+                    id="entry-name"
+                    type="text"
+                    required
+                    placeholder="e.g. Northstar Bakery"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm text-spruceInk placeholder:text-mutedPine focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                  />
+                </div>
+
+                <div class="sm:col-span-3">
+                  <label for="entry-amount" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Amount</label>
+                  <input
+                    id="entry-amount"
+                    type="number"
+                    min="0.01"
+                    step="any"
+                    required
+                    placeholder="100"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm font-mono text-spruceInk tabular-nums placeholder:text-mutedPine focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                  />
+                </div>
+
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine mb-1">Payment Status</label>
+                  <div class="grid grid-cols-2 gap-1.5 bg-ledgerBg p-1 rounded-lg border border-hairline">
+                    <button
+                      type="button"
+                      id="status-paid-btn"
+                      data-status="paid"
+                      class="entry-status-btn py-1.5 px-2 rounded-md text-xs font-semibold bg-glacial text-white transition cursor-pointer"
+                    >
+                      Paid
+                    </button>
+                    <button
+                      type="button"
+                      id="status-pledge-btn"
+                      data-status="will_pay_soon"
+                      class="entry-status-btn py-1.5 px-2 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer"
+                    >
+                      Will Pay Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                <div class="sm:col-span-9">
+                  <label for="entry-note" class="sr-only">Optional Note</label>
+                  <input
+                    id="entry-note"
+                    type="text"
+                    placeholder="Optional note (e.g. cash at tent, invoice #14, paying Friday)..."
+                    class="w-full px-3.5 py-2 rounded-lg bg-ledgerBg border border-hairline text-xs text-spruceInk placeholder:text-mutedPine focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                  />
+                </div>
+                <div class="sm:col-span-3">
+                  <button
+                    type="submit"
+                    class="w-full py-2.5 px-4 rounded-lg bg-spruceInk hover:bg-spruceInk/90 text-ledgerSurface text-xs sm:text-sm font-semibold transition cursor-pointer"
+                  >
+                    Record Entry
+                  </button>
+                </div>
+              </div>
+
+              <p id="entry-error" class="hidden text-xs font-medium text-berry"></p>
+            </form>
+          </section>
+
+          <!-- Private Ledger & Integration Controls -->
+          <section class="bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-pledgeAmber font-semibold">Private Back-End Log</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-ledgerBg border border-hairline text-slatePine">Hidden on Stage &amp; Board</span>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-spruceInk mt-0.5">Payments &amp; Pledges</h2>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button
+                  id="open-integrations-btn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer"
+                >
+                  Google Form / CSV / JSON
+                </button>
+                <button
+                  id="export-csv-btn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer"
+                >
+                  Export CSV
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-1 bg-ledgerBg p-1 rounded-lg border border-hairline self-start">
+                <button type="button" data-filter="all" class="filter-chip px-3 py-1 rounded-md text-xs font-semibold bg-ledgerSurface text-spruceInk shadow-2xs transition cursor-pointer">
+                  All
+                </button>
+                <button type="button" data-filter="paid" class="filter-chip px-3 py-1 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer">
+                  Paid
+                </button>
+                <button type="button" data-filter="will_pay_soon" class="filter-chip px-3 py-1 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer">
+                  Will Pay Soon
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <input
+                  id="ledger-search"
+                  type="text"
+                  placeholder="Search donor or note..."
+                  class="w-full sm:w-52 px-3 py-1.5 rounded-lg bg-ledgerBg border border-hairline text-xs text-spruceInk placeholder:text-mutedPine focus:border-glacial focus:bg-ledgerSurface focus:outline-none transition"
+                />
+                <button
+                  id="clear-tracker-ledger-btn"
+                  type="button"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slatePine hover:text-berry hover:bg-berry/5 border border-hairline transition cursor-pointer shrink-0"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Ledger Rows -->
+            <div id="ledger-rows" class="divide-y divide-hairline border border-hairline rounded-lg overflow-hidden max-h-[420px] overflow-y-auto ledger-scroll"></div>
+
+            <div id="ledger-empty" class="hidden text-center py-10 px-4 border border-dashed border-hairline rounded-lg bg-ledgerBg/60">
+              <p class="text-sm font-medium text-spruceInk">No ledger entries match the current filter</p>
+              <p class="text-xs text-slatePine mt-1">Record a payment or pledge above, or import rows from CSV.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: BOARD / GRID (DYNAMIC MULTI-TRACKER OVERVIEW, NO DONOR NAMES OR LEDGER ROWS) -->
+    <section id="page-board" class="app-page hidden space-y-6">
+      <div class="bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-glacial">
+            Multi-Tracker Live Overview • Donor Names &amp; Back-End Logs Hidden
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-spruceInk mt-0.5">
+            Carnival Thermometer Board (<span id="board-tracker-count" class="font-mono">0</span> Trackers)
+          </h2>
+          <p class="text-xs text-slatePine mt-0.5">
+            Automatically adapts card density and thermometer scale as trackers are added or removed.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1 bg-ledgerBg p-1 rounded-lg border border-hairline">
+            <button type="button" data-board-density="auto" class="board-density-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-ledgerSurface text-spruceInk shadow-2xs transition cursor-pointer">
+              Auto Adapt
+            </button>
+            <button type="button" data-board-density="detailed" class="board-density-btn px-2.5 py-1 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer">
+              Detailed
+            </button>
+            <button type="button" data-board-density="compact" class="board-density-btn px-2.5 py-1 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer">
+              Compact
+            </button>
+          </div>
+
+          <button
+            id="board-toggle-breakdown-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer"
+          >
+            Paid / Pledge Split: On
+          </button>
+
+          <button
+            id="board-add-tracker-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-spruceInk hover:bg-spruceInk/90 text-ledgerSurface text-xs font-semibold transition cursor-pointer"
+          >
+            + Add Tracker
+          </button>
+
+          <button
+            id="board-launch-stage-grid-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg bg-berry hover:bg-berryDark text-white text-xs font-semibold transition cursor-pointer"
+          >
+            Project Grid
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Multi-Tracker Board Grid -->
+      <div id="board-dynamic-grid" class="grid gap-5"></div>
+    </section>
+
+    <!-- PAGE 3: SETTINGS (THEMES, WINTER SPRITES, STAGE DEFAULTS, GOOGLE FORM / CSV / JSON BACKUP) -->
+    <section id="page-settings" class="app-page hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Theme Selector -->
+        <div class="lg:col-span-7 bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-6 space-y-5">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-glacial">Appearance &amp; Palette</div>
+            <h2 class="font-serif text-2xl font-bold text-spruceInk mt-0.5">Carnival Themes</h2>
+            <p class="text-xs sm:text-sm text-slatePine mt-1">
+              Switch live between four curated winter palettes persisted in localStorage. Applied across the workspace, Board / Grid, and full-screen Stage modes.
+            </p>
+          </div>
+
+          <div id="theme-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button
+              type="button"
+              data-theme-choice="nordic"
+              class="theme-card text-left p-4 rounded-xl border-2 border-glacial bg-ledgerBg/60 transition cursor-pointer space-y-2.5"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-serif text-base font-bold text-spruceInk">Nordic Ledger</span>
+                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-glacialLight text-glacial font-semibold">nordic</span>
+              </div>
+              <p class="text-xs text-slatePine">Crisp light surface, midnight spruce ink, alpine berry crimson fill, and glacial teal accents.</p>
+              <div class="flex items-center gap-1.5 pt-1">
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#F6F8FA]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#10232A]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#A62639]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#1B6B7A]"></span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-theme-choice="classic"
+              class="theme-card text-left p-4 rounded-xl border border-hairline bg-ledgerBg/60 hover:border-spruceInk/40 transition cursor-pointer space-y-2.5"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-serif text-base font-bold text-spruceInk">Classic Carnival</span>
+                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-ledgerSurface border border-hairline text-slatePine">classic</span>
+              </div>
+              <p class="text-xs text-slatePine">Warm cream/snow surface, deep navy ink, festive crimson thermometer fill, and ice blue accents.</p>
+              <div class="flex items-center gap-1.5 pt-1">
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#FAF5EB]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#16243E]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#C82837]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#1D6FA5]"></span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-theme-choice="aurora"
+              class="theme-card text-left p-4 rounded-xl border border-hairline bg-ledgerBg/60 hover:border-spruceInk/40 transition cursor-pointer space-y-2.5"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-serif text-base font-bold text-spruceInk">Aurora Borealis</span>
+                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-ledgerSurface border border-hairline text-slatePine">aurora</span>
+              </div>
+              <p class="text-xs text-slatePine">Deep night indigo surface, crisp light ink, aurora teal fill, and magenta accents.</p>
+              <div class="flex items-center gap-1.5 pt-1">
+                <span class="w-5 h-5 rounded-full border border-white/15 bg-[#0A1022]"></span>
+                <span class="w-5 h-5 rounded-full border border-white/15 bg-[#F2F6FF]"></span>
+                <span class="w-5 h-5 rounded-full border border-white/15 bg-[#18D2B5]"></span>
+                <span class="w-5 h-5 rounded-full border border-white/15 bg-[#D946EF]"></span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-theme-choice="frost"
+              class="theme-card text-left p-4 rounded-xl border border-hairline bg-ledgerBg/60 hover:border-spruceInk/40 transition cursor-pointer space-y-2.5"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-serif text-base font-bold text-spruceInk">Frost &amp; Pine</span>
+                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-ledgerSurface border border-hairline text-slatePine">frost</span>
+              </div>
+              <p class="text-xs text-slatePine">Cool frost surface, forest pine ink, evergreen fill, and cranberry accents.</p>
+              <div class="flex items-center gap-1.5 pt-1">
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#EFF6F8]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#143326]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#1B6B4A]"></span>
+                <span class="w-5 h-5 rounded-full border border-black/15 bg-[#B8293D]"></span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Winter Sprites, Motion & Stage Preferences -->
+        <div class="lg:col-span-5 bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-6 space-y-5">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-glacial">Winter Sprites &amp; Stage</div>
+            <h2 class="font-serif text-2xl font-bold text-spruceInk mt-0.5">Motifs, Density &amp; Motion</h2>
+          </div>
+
+          <div class="space-y-2">
+            <label for="setting-sprite-mode" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine">
+              Motif Set
+            </label>
+            <select
+              id="setting-sprite-mode"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-ledgerBg border border-hairline text-xs sm:text-sm font-medium text-spruceInk focus:border-glacial focus:outline-none"
+            >
+              <option value="mix">Winter Motifs Mix (Snowflakes, Pine Boughs, Ribbons, Skates &amp; Lanterns)</option>
+              <option value="snowflakes">Snowflakes Only (Crystalline Flakes)</option>
+              <option value="minimal">Minimal (Sparse Corner Accents)</option>
+              <option value="off">Hidden (No Winter Sprites)</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine">Sprite Density</span>
+            <div class="grid grid-cols-3 gap-1.5 bg-ledgerBg p-1 rounded-lg border border-hairline">
+              <button type="button" data-sprite-density="sparse" class="sprite-density-btn py-1.5 px-2 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer">
+                Sparse
+              </button>
+              <button type="button" data-sprite-density="balanced" class="sprite-density-btn py-1.5 px-2 rounded-md text-xs font-semibold bg-ledgerSurface text-spruceInk shadow-2xs transition cursor-pointer">
+                Balanced
+              </button>
+              <button type="button" data-sprite-density="rich" class="sprite-density-btn py-1.5 px-2 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer">
+                Rich
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              id="setting-sprite-drift-btn"
+              type="button"
+              class="p-3 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] uppercase tracking-wider text-slatePine font-semibold">Sprite Drift</div>
+              <div id="setting-sprite-drift-val" class="font-mono text-sm font-bold text-spruceInk mt-0.5">Animated</div>
+            </button>
+
+            <button
+              id="setting-snow-btn"
+              type="button"
+              class="p-3 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] uppercase tracking-wider text-slatePine font-semibold">Falling Snow</div>
+              <div id="setting-snow-val" class="font-mono text-sm font-bold text-spruceInk mt-0.5">Enabled</div>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              id="setting-reduced-motion-btn"
+              type="button"
+              class="p-3 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] uppercase tracking-wider text-slatePine font-semibold">Motion Mode</div>
+              <div id="setting-reduced-motion-val" class="font-mono text-sm font-bold text-spruceInk mt-0.5">Standard</div>
+            </button>
+
+            <button
+              id="setting-open-integrations-btn"
+              type="button"
+              class="p-3 rounded-lg bg-glacialLight hover:bg-glacial/15 border border-glacial/25 text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] uppercase tracking-wider text-glacial font-semibold">Form / CSV / JSON</div>
+              <div class="font-mono text-sm font-bold text-spruceInk mt-0.5">Backup &amp; Sync →</div>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2">
+            <span class="text-xs text-slatePine">Projector Stage Modes</span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="settings-stage-active-btn"
+                class="px-3 py-1.5 rounded-lg bg-berry hover:bg-berryDark text-white text-xs font-semibold transition cursor-pointer"
+              >
+                Project Active
+              </button>
+              <button
+                type="button"
+                id="settings-stage-grid-btn"
+                class="px-3 py-1.5 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-spruceInk text-xs font-semibold transition cursor-pointer"
+              >
+                Project Grid
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Google Form / CSV / JSON Backup Helper Card inside Settings -->
+      <div class="bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-3">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-glacial font-semibold">Data Portability &amp; Form Sync</div>
+            <h3 class="font-serif text-xl font-bold text-spruceInk mt-0.5">Google Form / CSV / JSON Backup Helper</h3>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="export-json-backup-btn" type="button" class="px-3 py-1.5 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer">
+              Download JSON Backup
+            </button>
+            <button id="settings-open-modal-btn" type="button" class="px-3 py-1.5 rounded-lg bg-spruceInk hover:bg-spruceInk/90 text-ledgerSurface text-xs font-semibold transition cursor-pointer">
+              Open Script &amp; CSV Importer
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-6 space-y-2">
+            <label for="settings-json-backup" class="block text-[11px] font-semibold uppercase tracking-wider text-slatePine">
+              Full State JSON Snapshot (Copy or Restore)
+            </label>
+            <textarea
+              id="settings-json-backup"
+              rows="5"
+              class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline font-mono text-[11px] text-spruceInk focus:border-glacial focus:bg-ledgerSurface focus:outline-none"
+            ></textarea>
+            <div class="flex items-center gap-2">
+              <button id="copy-json-backup-btn" type="button" class="px-3 py-1.5 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer">
+                Copy JSON
+              </button>
+              <button id="restore-json-backup-btn" type="button" class="px-3 py-1.5 rounded-lg bg-glacial hover:bg-glacial/90 text-white text-xs font-semibold transition cursor-pointer">
+                Restore JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-2">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slatePine">
+              Google Form → Google Sheets Quick Workflow
+            </div>
+            <p class="text-xs text-slatePine leading-relaxed">
+              Create a Google Form with <strong class="text-spruceInk">Donor Name</strong>, <strong class="text-spruceInk">Amount</strong>, <strong class="text-spruceInk">Status</strong> (<code class="font-mono">Paid</code> or <code class="font-mono">Will Pay Soon</code>), and <strong class="text-spruceInk">Note</strong>. Export responses as CSV or use the Apps Script webhook helper, then import into the active tracker's private log.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- STAGE ACTIVE: FULL-SCREEN SINGLE THERMOMETER (ZERO DONOR NAMES OR LEDGER ROWS) -->
+  <div
+    id="single-stage"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Projected Single Tracker Thermometer"
+    class="stage-overlay fixed inset-0 z-40 flex-col justify-between bg-[var(--stage-bg)] text-spruceInk px-6 sm:px-12 py-6 select-none"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4">
+      <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-glacial">
+        <span>Projected Thermometer</span>
+        <span>•</span>
+        <span id="stage-single-rule">Paid + Will Pay Soon</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="stage-single-rule-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-ledgerSurface hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer"
+        >
+          Toggle Rule
+        </button>
+        <button
+          id="close-stage-single-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg bg-spruceInk text-ledgerSurface text-xs font-semibold transition cursor-pointer"
+        >
+          Exit Stage (Esc)
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 py-6 max-w-5xl w-full mx-auto">
+      <div class="relative flex flex-col items-center">
+        <div class="relative w-16 sm:w-20 h-64 sm:h-80 rounded-t-full bg-ledgerSurface border-2 border-spruceInk/25 overflow-hidden flex items-end shadow-stage">
+          <div id="stage-single-milestones" class="absolute inset-0 z-20 pointer-events-none"></div>
+          <div id="stage-single-fill" class="stage-thermometer-fill w-full h-0 relative z-10">
+            <div class="w-full h-1 bg-white/60"></div>
+          </div>
+        </div>
+        <div class="-mt-3 w-28 sm:w-32 h-28 sm:h-32 rounded-full bg-berry border-2 border-spruceInk/25 flex items-center justify-center z-20 shadow-stage">
+          <div class="w-20 sm:w-24 h-20 sm:h-24 rounded-full bg-white/15 flex flex-col items-center justify-center text-white">
+            <span id="stage-single-bulb-pct" class="font-mono text-lg sm:text-xl font-bold leading-none tabular-nums">0%</span>
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-white/85 mt-1">Goal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center lg:text-left space-y-3 max-w-xl">
+        <h2 id="stage-single-title" class="font-serif text-3xl sm:text-5xl font-bold text-spruceInk leading-tight">
+          Ice Sculpture &amp; Carving
+        </h2>
+        <p id="stage-single-subtitle" class="text-sm sm:text-base text-slatePine"></p>
+        <div class="pt-2">
+          <div id="stage-single-amount" class="font-mono text-4xl sm:text-6xl font-bold text-berry tabular-nums">$0.00</div>
+          <div id="stage-single-goal-line" class="font-mono text-base sm:text-xl text-slatePine tabular-nums mt-1">
+            of $0.00 • 0.0%
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center text-xs font-mono text-mutedPine border-t border-hairline pt-3">
+      Public Projection View • Donor names and private ledger rows are never shown on stage
+    </div>
+  </div>
+
+  <!-- STAGE GRID: FULL-SCREEN MULTI-TRACKER THERMOMETERS (ZERO DONOR NAMES OR LEDGER ROWS) -->
+  <div
+    id="all-stage"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Projected Multi-Tracker Thermometer Grid"
+    class="stage-overlay fixed inset-0 z-40 flex-col justify-between bg-[var(--stage-bg)] text-spruceInk px-6 sm:px-10 py-6 overflow-y-auto select-none"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4 mb-6">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-glacial font-semibold">
+          Multi-Tracker Projection Grid • <span id="stage-all-count">0</span> Thermometers
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-spruceInk">Winter Carnival Live Totals</h2>
+      </div>
+      <button
+        id="close-stage-all-btn"
+        type="button"
+        class="px-3.5 py-1.5 rounded-lg bg-spruceInk text-ledgerSurface text-xs font-semibold transition cursor-pointer"
+      >
+        Exit Grid (Esc)
+      </button>
+    </div>
+
+    <div id="stage-all-grid" class="grid gap-6 my-auto w-full max-w-7xl mx-auto"></div>
+
+    <div class="text-center text-xs font-mono text-mutedPine border-t border-hairline pt-3 mt-6">
+      Public Multi-Tracker Projection • Donor names and private ledger rows are hidden
+    </div>
+  </div>
+
+  <!-- INTEGRATIONS MODAL (GOOGLE APPS SCRIPT & CSV IMPORT) -->
+  <div
+    id="integrations-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Google Form and CSV Import Tools"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+  >
+    <div class="bg-ledgerSurface border border-hairline rounded-xl shadow-stage max-w-2xl w-full max-h-[90vh] overflow-y-auto ledger-scroll p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-hairline pb-3">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-glacial font-semibold">Optional Sync &amp; Import</div>
+          <h3 class="font-serif text-xl font-bold text-spruceInk mt-0.5">Google Form / Sheets &amp; CSV</h3>
+        </div>
+        <button id="close-integrations-btn" type="button" class="text-xs font-semibold text-slatePine hover:text-spruceInk cursor-pointer">
+          Close
+        </button>
+      </div>
+
+      <p class="text-xs text-slatePine leading-relaxed">
+        Connect a Google Form linked to Google Sheets using an Apps Script trigger, or paste CSV rows below (<code class="font-mono">Name, Amount, Paid/Will Pay Soon, Note</code>) to append entries into the active tracker's private log.
+      </p>
+
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-spruceInk">Google Apps Script Snippet (onFormSubmit &amp; doPost)</span>
+          <button id="copy-script-btn" type="button" class="text-xs font-semibold text-glacial hover:underline cursor-pointer">
+            Copy script
+          </button>
+        </div>
+        <pre id="apps-script-code" class="p-3.5 rounded-lg bg-[#0E1B22] text-[#EEF5F8] font-mono text-[11px] leading-relaxed overflow-x-auto ledger-scroll">function onFormSubmit(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const row = e.range.getRow();
+  const statusVal = String(sheet.getRange(row, 4).getValue() || 'Paid').trim();
+  const normalized = /soon|pledge|later/i.test(statusVal) ? 'Will Pay Soon' : 'Paid';
+  sheet.getRange(row, 4).setValue(normalized);
+}
+
+function doPost(e) {
+  const payload = JSON.parse((e.postData && e.postData.contents) || '{}');
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  sheet.appendRow([
+    new Date(),
+    payload.name || 'Anonymous',
+    Number(payload.amount) || 0,
+    payload.status || 'Paid',
+    payload.note || ''
+  ]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+
+      <div class="pt-2 border-t border-hairline space-y-3">
+        <label for="csv-import-textarea" class="block text-[11px] font-semibold uppercase tracking-wider text-spruceInk">
+          Import CSV Rows into Active Tracker
+        </label>
+        <textarea
+          id="csv-import-textarea"
+          rows="4"
+          placeholder="Riverfront Bistro, 250, Paid, Event sponsor&#10;Chloe Bennett, 75, Will Pay Soon, Check at rink"
+          class="w-full px-3 py-2 rounded-lg bg-ledgerBg border border-hairline font-mono text-xs text-spruceInk focus:border-glacial focus:bg-ledgerSurface focus:outline-none"
+        ></textarea>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            id="import-csv-btn"
+            type="button"
+            class="px-4 py-2 rounded-lg bg-spruceInk hover:bg-spruceInk/90 text-ledgerSurface text-xs font-semibold transition cursor-pointer"
+          >
+            Import Rows
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (NO NATIVE alert/confirm) -->
+  <div
+    id="confirm-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Confirm Action"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+  >
+    <div class="bg-ledgerSurface border border-hairline rounded-xl shadow-stage max-w-md w-full p-6 space-y-4">
+      <h3 id="confirm-title" class="font-serif text-lg font-bold text-spruceInk">Confirm Action</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm text-slatePine leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button
+          id="confirm-cancel-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirm-ok-btn"
+          type="button"
+          class="px-4 py-2 rounded-lg bg-berry hover:bg-berryDark text-white text-xs font-semibold transition cursor-pointer"
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Winter Carnival Multi-Tracker Fundraising Thermometer & Pledge Ledger
+     * Safe DOM helpers, defensive try/catch rendering, visible runtime error banner,
+     * four persisted themes (nordic, classic, aurora, frost), winter SVG sprites with
+     * motif set / drift / density controls, dynamic Board / Grid, full-screen Stage modes,
+     * and Google Form / CSV / JSON backup helpers.
+     */
+    (function () {
+      const STORAGE_KEY = 'winter_carnival_civic_ledger_v4';
+      const VALID_THEMES = ['nordic', 'classic', 'aurora', 'frost'];
+      const THEME_LABELS = {
+        nordic: 'Nordic Ledger',
+        classic: 'Classic Carnival',
+        aurora: 'Aurora Borealis',
+        frost: 'Frost & Pine'
+      };
+
+      const SPRITE_SVGS = {
+        snowflake: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M16 3v26M5.6 10l20.8 12M26.4 10L5.6 22M12.5 5.2L16 8.5l3.5-3.3M12.5 26.8L16 23.5l3.5 3.3M4.2 15.2l3.8.8-2.6 3M27.8 15.2l-3.8.8 2.6 3M4.2 16.8l3.8-.8-2.6-3M27.8 16.8l-3.8-.8 2.6-3"/></svg>`,
+        pine: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M16 4v24M16 8l-6 5 4 1-5 5 5 1-6 5h18l-6-5 5-1-5-5 4-1-6-5z"/></svg>`,
+        ribbon: `<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 15c5-7 9 7 14 0s9 7 14 0"/><path d="M7 12l-2 7M29 12l2 7"/></svg>`,
+        skate: `<svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M7 6h6l2 8h9a4 4 0 014 4v2H11L7 6z"/><path d="M5 23h26"/><path d="M13 20v3M25 20v3"/></svg>`,
+        lantern: `<svg viewBox="0 0 28 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M11 4h6M14 4v3M8 10h12l2 14H6L8 10zM7 27h14"/><circle cx="14" cy="17" r="2.2"/></svg>`
+      };
+
+      /**
+       * Safe DOM lookup helper that never throws if an element is absent.
+       */
+      function $(id) {
+        try {
+          return document.getElementById(id) || null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      /**
+       * Safe text/HTML setter helper.
+       */
+      function setText(el, text) {
+        if (el) el.textContent = String(text ?? '');
+      }
+
+      function setHtml(el, html) {
+        if (el) el.innerHTML = String(html ?? '');
+      }
+
+      function showRuntimeError(msg) {
+        try {
+          const banner = $('runtime-error-banner');
+          const textEl = $('runtime-error-text');
+          setText(textEl, msg || 'An unexpected error occurred.');
+          if (banner) banner.classList.remove('hidden');
+        } catch (_) {
+          // Last-resort guard
+        }
+      }
+
+      window.addEventListener('error', (event) => {
+        const message = event && event.message ? event.message : 'Script error encountered.';
+        showRuntimeError(message);
+      });
+
+      window.addEventListener('unhandledrejection', (event) => {
+        const reason = event && event.reason ? String(event.reason.message || event.reason) : 'Unhandled promise rejection.';
+        showRuntimeError(reason);
+      });
+
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeText(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatCurrency(amount, symbol = '$') {
+        const num = Number.isFinite(Number(amount)) ? Number(amount) : 0;
+        const absStr = Math.abs(num).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        const sym = String(symbol || '$').trim() || '$';
+        return num < 0 ? `-${sym}${absStr}` : `${sym}${absStr}`;
+      }
+
+      function formatPercent(pct) {
+        const safe = Number.isFinite(Number(pct)) ? Number(pct) : 0;
+        return `${safe.toFixed(1)}%`;
+      }
+
+      function formatTimestamp(ts) {
+        try {
+          const d = ts ? new Date(ts) : new Date();
+          if (Number.isNaN(d.getTime())) return 'Just now';
+          return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        } catch (_) {
+          return 'Just now';
+        }
+      }
+
+      function normalizeStatus(val) {
+        const s = String(val || '').trim().toLowerCase();
+        if (s === 'will_pay_soon' || s === 'will pay soon' || s === 'pledge' || s === 'later' || s === 'pending') {
+          return 'will_pay_soon';
+        }
+        return 'paid';
+      }
+
+      function parseMilestones(input) {
+        if (Array.isArray(input)) {
+          return input.map((n) => Number(n)).filter((n) => Number.isFinite(n) && n > 0);
+        }
+        return String(input || '')
+          .split(',')
+          .map((part) => Number(part.trim()))
+          .filter((n) => Number.isFinite(n) && n > 0);
+      }
+
+      function makeEntry(name, amount, status = 'paid', note = '', createdAt = null) {
+        return {
+          id: uid('ent'),
+          name: String(name || 'Anonymous').trim() || 'Anonymous',
+          amount: Math.max(0.01, Number(amount) || 0.01),
+          status: normalizeStatus(status),
+          note: String(note || '').trim(),
+          createdAt: createdAt || new Date().toISOString()
+        };
+      }
+
+      function createSampleState() {
+        const now = Date.now();
+        const t1 = {
+          id: uid('trk'),
+          title: 'Ice Sculpture & Carving',
+          subtitle: 'Main plaza snow & ice carving sponsorship',
+          currency: '$',
+          goal: 3000,
+          rule: 'all',
+          milestones: [750, 1500, 2250],
+          entries: [
+            makeEntry('Hearthstone Cafe', 650, 'paid', 'Main block sponsor', new Date(now - 3600000 * 6).toISOString()),
+            makeEntry('Maren Lindqvist', 250, 'paid', 'Carving tools match', new Date(now - 3600000 * 4).toISOString()),
+            makeEntry('Alder & Pine Hardware', 400, 'will_pay_soon', 'Invoice due Friday', new Date(now - 3600000 * 2).toISOString())
+          ]
+        };
+
+        const t2 = {
+          id: uid('trk'),
+          title: 'Hot Cocoa & Warmth Station',
+          subtitle: 'Free cider, cocoa & mitten station for families',
+          currency: '$',
+          goal: 2000,
+          rule: 'all',
+          milestones: [500, 1000, 1500],
+          entries: [
+            makeEntry('Boreal Roasters', 450, 'paid', 'Cocoa & beans', new Date(now - 3600000 * 5).toISOString()),
+            makeEntry('Juniper Knit Co-op', 180, 'will_pay_soon', 'Dropping check Saturday', new Date(now - 3600000 * 1.5).toISOString())
+          ]
+        };
+
+        const t3 = {
+          id: uid('trk'),
+          title: 'Toboggan & Kids Zone',
+          subtitle: 'Snow hill safety mats, sleds & winter games',
+          currency: '$',
+          goal: 4000,
+          rule: 'paid',
+          milestones: [1000, 2000, 3000],
+          entries: [
+            makeEntry('Summit Timber Works', 900, 'paid', 'Hill barrier lumber', new Date(now - 3600000 * 3).toISOString()),
+            makeEntry('Nolan Park Parents Group', 350, 'will_pay_soon', 'Pledge awaiting treasurer signoff', new Date(now - 3600000 * 1).toISOString())
+          ]
+        };
+
+        const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        return {
+          activeId: t1.id,
+          activePage: 'trackers',
+          theme: 'nordic',
+          spriteMode: 'mix',
+          spriteDensity: 'balanced',
+          spriteDrift: true,
+          showSimultaneousInTrackers: true,
+          boardDensity: 'auto',
+          boardShowBreakdown: true,
+          trackers: [t1, t2, t3],
+          snowEnabled: true,
+          reducedMotion: prefersReduced
+        };
+      }
+
+      function sanitizeTracker(raw, fallbackIndex = 1) {
+        const obj = raw && typeof raw === 'object' ? raw : {};
+        const entries = Array.isArray(obj.entries)
+          ? obj.entries.map((e) => makeEntry(e.name, e.amount, e.status, e.note, e.createdAt))
+          : [];
+        return {
+          id: typeof obj.id === 'string' && obj.id ? obj.id : uid('trk'),
+          title: String(obj.title || `Carnival Drive ${fallbackIndex}`).trim() || `Carnival Drive ${fallbackIndex}`,
+          subtitle: String(obj.subtitle || '').trim(),
+          currency: String(obj.currency || '$').trim().slice(0, 5) || '$',
+          goal: Math.max(1, Number(obj.goal) > 0 ? Number(obj.goal) : 2500),
+          rule: obj.rule === 'paid' ? 'paid' : 'all',
+          milestones: parseMilestones(obj.milestones),
+          entries
+        };
+      }
+
+      function buildNormalizedState(parsed) {
+        const src = parsed && typeof parsed === 'object' ? parsed : {};
+        const rawTrackers = Array.isArray(src.trackers) && src.trackers.length > 0
+          ? src.trackers
+          : createSampleState().trackers;
+        const trackers = rawTrackers.map((t, idx) => sanitizeTracker(t, idx + 1));
+        const activeExists = trackers.some((t) => t.id === src.activeId);
+
+        let mappedTheme = src.theme;
+        if (mappedTheme === 'carnival') mappedTheme = 'classic';
+        if (mappedTheme === 'frost_pine') mappedTheme = 'frost';
+        if (!VALID_THEMES.includes(mappedTheme)) mappedTheme = 'nordic';
+
+        return {
+          activeId: activeExists ? src.activeId : trackers[0].id,
+          activePage: ['trackers', 'board', 'settings'].includes(src.activePage) ? src.activePage : 'trackers',
+          theme: mappedTheme,
+          spriteMode: ['mix', 'snowflakes', 'minimal', 'off'].includes(src.spriteMode) ? src.spriteMode : 'mix',
+          spriteDensity: ['sparse', 'balanced', 'rich'].includes(src.spriteDensity) ? src.spriteDensity : 'balanced',
+          spriteDrift: src.spriteDrift !== false,
+          showSimultaneousInTrackers: src.showSimultaneousInTrackers !== false,
+          boardDensity: ['auto', 'detailed', 'compact'].includes(src.boardDensity) ? src.boardDensity : 'auto',
+          boardShowBreakdown: src.boardShowBreakdown !== false,
+          trackers,
+          snowEnabled: src.snowEnabled !== false,
+          reducedMotion: Boolean(src.reducedMotion)
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createSampleState();
+          return buildNormalizedState(JSON.parse(raw));
+        } catch (err) {
+          console.warn('Storage read fallback:', err);
+          return createSampleState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Storage write warning:', err);
+        }
+      }
+
+      let state = loadState();
+      let ledgerFilter = 'all';
+      let entryStatus = 'paid';
+      let stageMode = null;
+      let confirmAction = null;
+
+      function notify(message, tone = 'info') {
+        try {
+          const container = $('toast-container');
+          if (!container) return;
+          const el = document.createElement('div');
+          const accentClass = tone === 'warn' ? 'border-pledgeAmber text-pledgeAmber' : 'border-glacial text-glacial';
+          el.className = 'bg-ledgerSurface border border-hairline rounded-lg shadow-ledger px-4 py-3 text-xs text-spruceInk flex items-center justify-between gap-3 pointer-events-auto';
+          el.innerHTML = `<span class="font-medium">${escapeText(message)}</span><span class="font-mono text-[10px] uppercase ${accentClass}">OK</span>`;
+          container.appendChild(el);
+          setTimeout(() => {
+            try { el.remove(); } catch (_) {}
+          }, 2800);
+        } catch (_) {}
+      }
+
+      function askConfirm(title, message, onOk) {
+        confirmAction = onOk;
+        setText($('confirm-title'), title);
+        setText($('confirm-message'), message);
+        const modal = $('confirm-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeConfirm() {
+        confirmAction = null;
+        const modal = $('confirm-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function getActiveTracker() {
+        if (!Array.isArray(state.trackers) || state.trackers.length === 0) {
+          state = createSampleState();
+          saveState();
+        }
+        const found = state.trackers.find((t) => t.id === state.activeId);
+        if (found) return found;
+        state.activeId = state.trackers[0].id;
+        return state.trackers[0];
+      }
+
+      function computeTracker(trk) {
+        const entries = Array.isArray(trk.entries) ? trk.entries : [];
+        const paid = entries
+          .filter((e) => e.status === 'paid')
+          .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const pledges = entries
+          .filter((e) => e.status === 'will_pay_soon')
+          .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const projected = trk.rule === 'paid' ? paid : paid + pledges;
+        const goal = Math.max(1, Number(trk.goal) || 1);
+        const pct = (projected / goal) * 100;
+        const fillPct = Math.max(0, Math.min(100, pct));
+        const remaining = Math.max(0, goal - projected);
+        return { paid, pledges, projected, goal, pct, fillPct, remaining };
+      }
+
+      function buildMilestoneMarkup(milestones, goal) {
+        const safeGoal = Math.max(1, Number(goal) || 1);
+        const list = Array.isArray(milestones) ? milestones : [];
+        return list
+          .map((m) => {
+            const p = Math.max(2, Math.min(98, (Number(m) / safeGoal) * 100));
+            return `<div style="bottom:${p}%" class="absolute inset-x-0 border-t border-dashed border-spruceInk/40"></div>`;
+          })
+          .join('');
+      }
+
+      function syncEnvironmentClasses() {
+        const safeTheme = VALID_THEMES.includes(state.theme) ? state.theme : 'nordic';
+        document.body.setAttribute('data-theme', safeTheme);
+        document.body.classList.toggle('snow-disabled', !state.snowEnabled);
+        document.body.classList.toggle('reduced-motion', Boolean(state.reducedMotion));
+        document.body.classList.toggle('sprites-disabled', state.spriteMode === 'off');
+        document.body.classList.toggle('sprites-drift', Boolean(state.spriteDrift && !state.reducedMotion));
+
+        setText($('header-theme-badge'), THEME_LABELS[safeTheme] || 'Nordic Ledger');
+
+        const spriteSelect = $('setting-sprite-mode');
+        if (spriteSelect) spriteSelect.value = state.spriteMode;
+
+        setText($('setting-sprite-drift-val'), state.spriteDrift ? 'Animated' : 'Static');
+        setText($('setting-snow-val'), state.snowEnabled ? 'Enabled' : 'Disabled');
+        setText($('setting-reduced-motion-val'), state.reducedMotion ? 'Reduced' : 'Standard');
+
+        document.querySelectorAll('.theme-card').forEach((card) => {
+          const isSelected = card.dataset.themeChoice === safeTheme;
+          card.classList.toggle('border-2', isSelected);
+          card.classList.toggle('border-glacial', isSelected);
+          card.classList.toggle('border', !isSelected);
+          card.classList.toggle('border-hairline', !isSelected);
+        });
+
+        document.querySelectorAll('.sprite-density-btn').forEach((btn) => {
+          const isSel = btn.dataset.spriteDensity === state.spriteDensity;
+          btn.className = isSel
+            ? 'sprite-density-btn py-1.5 px-2 rounded-md text-xs font-semibold bg-ledgerSurface text-spruceInk shadow-2xs transition cursor-pointer'
+            : 'sprite-density-btn py-1.5 px-2 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer';
+        });
+      }
+
+      function renderWinterSprites() {
+        const layer = $('winter-sprites-layer');
+        if (!layer) return;
+        if (state.spriteMode === 'off') {
+          setHtml(layer, '');
+          return;
+        }
+
+        const pool = state.spriteMode === 'snowflakes'
+          ? ['snowflake']
+          : state.spriteMode === 'minimal'
+            ? ['snowflake', 'pine', 'ribbon']
+            : ['snowflake', 'pine', 'ribbon', 'lantern', 'skate'];
+
+        const targetCount = state.spriteDensity === 'sparse' ? 4 : state.spriteDensity === 'rich' ? 10 : 6;
+        const anchors = [
+          { left: '3%', top: '12%', size: 24, rot: -8, dx: 7, dy: -8, drot: 10, dur: 12 },
+          { right: '4%', top: '15%', size: 28, rot: 10, dx: -6, dy: 7, drot: -5, dur: 14 },
+          { left: '4%', top: '44%', size: 30, rot: -5, dx: 7, dy: -5, drot: 4, dur: 13 },
+          { right: '3%', top: '48%', size: 26, rot: 4, dx: -5, dy: -8, drot: -4, dur: 15 },
+          { left: '4%', bottom: '11%', size: 28, rot: -10, dx: 6, dy: -6, drot: 6, dur: 14 },
+          { right: '5%', bottom: '12%', size: 24, rot: 15, dx: -7, dy: 8, drot: 12, dur: 11 },
+          { left: '12%', top: '26%', size: 20, rot: 12, dx: 5, dy: -6, drot: 8, dur: 16 },
+          { right: '13%', top: '30%', size: 22, rot: -14, dx: -5, dy: 6, drot: -9, dur: 15 },
+          { left: '14%', bottom: '24%', size: 20, rot: 6, dx: 6, dy: -5, drot: 7, dur: 13 },
+          { right: '12%', bottom: '26%', size: 22, rot: -9, dx: -6, dy: -6, drot: -7, dur: 12 }
+        ];
+
+        const items = anchors.slice(0, targetCount).map((a, idx) => {
+          const kind = pool[idx % pool.length];
+          const posStyle = [
+            a.left !== undefined ? `left:${a.left};` : '',
+            a.right !== undefined ? `right:${a.right};` : '',
+            a.top !== undefined ? `top:${a.top};` : '',
+            a.bottom !== undefined ? `bottom:${a.bottom};` : '',
+            `width:${a.size}px;height:${a.size}px;`,
+            `--rot:${a.rot}deg;--dx:${a.dx}px;--dy:${a.dy}px;--drot:${a.drot}deg;--dur:${a.dur}s;`
+          ].join('');
+          return `<div class="winter-sprite" style="${posStyle}">${SPRITE_SVGS[kind] || SPRITE_SVGS.snowflake}</div>`;
+        });
+
+        setHtml(layer, items.join(''));
+      }
+
+      function renderPageNavigation() {
+        const active = getActiveTracker();
+        setText($('nav-active-summary'), `Active: ${active.title} (${state.trackers.length} total)`);
+
+        document.querySelectorAll('.page-nav-btn').forEach((btn) => {
+          const isCurrent = btn.dataset.page === state.activePage;
+          btn.className = isCurrent
+            ? 'page-nav-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-spruceInk text-ledgerSurface'
+            : 'page-nav-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slatePine hover:text-spruceInk';
+        });
+
+        const pTrackers = $('page-trackers');
+        const pBoard = $('page-board');
+        const pSettings = $('page-settings');
+        if (pTrackers) pTrackers.classList.toggle('hidden', state.activePage !== 'trackers');
+        if (pBoard) pBoard.classList.toggle('hidden', state.activePage !== 'board');
+        if (pSettings) pSettings.classList.toggle('hidden', state.activePage !== 'settings');
+      }
+
+      function getDynamicGridColsClass(count, mode = 'auto') {
+        if (mode === 'compact') {
+          if (count <= 1) return 'grid-cols-1 max-w-2xl mx-auto';
+          if (count <= 3) return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+          return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+        }
+        if (mode === 'detailed') {
+          if (count <= 1) return 'grid-cols-1 max-w-2xl mx-auto';
+          if (count === 2) return 'grid-cols-1 md:grid-cols-2';
+          return 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3';
+        }
+        if (count === 1) return 'grid-cols-1 max-w-2xl mx-auto';
+        if (count === 2) return 'grid-cols-1 md:grid-cols-2';
+        if (count === 3) return 'grid-cols-1 md:grid-cols-3';
+        if (count === 4) return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+        return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
+      }
+
+      function renderTrackerTabsAndRollup() {
+        const active = getActiveTracker();
+        const tabsEl = $('tracker-tabs');
+        if (tabsEl) {
+          setHtml(tabsEl, state.trackers.map((trk) => {
+            const stats = computeTracker(trk);
+            const isSel = trk.id === active.id;
+            return `
+              <button
+                type="button"
+                data-select-tracker="${escapeText(trk.id)}"
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer shrink-0 flex items-center gap-2 border ${
+                  isSel
+                    ? 'bg-spruceInk text-ledgerSurface border-spruceInk shadow-2xs'
+                    : 'bg-ledgerBg text-spruceInk border-hairline hover:bg-ledgerSubtle'
+                }"
+              >
+                <span>${escapeText(trk.title)}</span>
+                <span class="font-mono text-[11px] opacity-80 tabular-nums">${escapeText(formatPercent(stats.pct))}</span>
+              </button>
+            `;
+          }).join(''));
+        }
+
+        let totalProjected = 0;
+        let totalGoals = 0;
+        let totalPaid = 0;
+        let totalPledges = 0;
+
+        state.trackers.forEach((trk) => {
+          const s = computeTracker(trk);
+          totalProjected += s.projected;
+          totalGoals += s.goal;
+          totalPaid += s.paid;
+          totalPledges += s.pledges;
+        });
+
+        setText($('rollup-projected'), formatCurrency(totalProjected, '$'));
+        setText($('rollup-goals'), formatCurrency(totalGoals, '$'));
+        setText($('rollup-paid'), formatCurrency(totalPaid, '$'));
+        setText($('rollup-pledges'), formatCurrency(totalPledges, '$'));
+        setText($('rollup-count'), String(state.trackers.length));
+
+        const delBtn = $('delete-tracker-btn');
+        if (delBtn) {
+          delBtn.disabled = state.trackers.length <= 1;
+          delBtn.classList.toggle('opacity-40', state.trackers.length <= 1);
+        }
+      }
+
+      function renderSimultaneousStrip() {
+        const strip = $('simultaneous-trackers-strip');
+        const grid = $('simultaneous-trackers-grid');
+        setText($('simultaneous-toggle-label'), state.showSimultaneousInTrackers
+          ? 'Show All Together: On'
+          : 'Show All Together: Off');
+
+        if (!strip || !grid) return;
+        strip.classList.toggle('hidden', !state.showSimultaneousInTrackers);
+        if (!state.showSimultaneousInTrackers) return;
+
+        const active = getActiveTracker();
+        const count = state.trackers.length;
+        grid.className = `grid gap-3 ${getDynamicGridColsClass(count, 'compact')}`;
+
+        setHtml(grid, state.trackers.map((trk) => {
+          const stats = computeTracker(trk);
+          const sym = trk.currency || '$';
+          const isSel = trk.id === active.id;
+
+          return `
+            <button
+              type="button"
+              data-focus-tracker="${escapeText(trk.id)}"
+              class="text-left p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                isSel
+                  ? 'bg-ledgerBg border-2 border-glacial shadow-2xs'
+                  : 'bg-ledgerBg/60 border-hairline hover:border-spruceInk/35'
+              }"
+            >
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-serif text-sm font-bold text-spruceInk truncate">${escapeText(trk.title)}</span>
+                  ${isSel ? '<span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-glacialLight text-glacial font-semibold shrink-0">Active</span>' : ''}
+                </div>
+                <div class="font-mono text-xs text-slatePine tabular-nums mt-1">
+                  <strong class="text-berry">${escapeText(formatCurrency(stats.projected, sym))}</strong>
+                  <span>/ ${escapeText(formatCurrency(stats.goal, sym))}</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-ledgerSurface border border-hairline overflow-hidden mt-2">
+                  <div class="thermometer-fill h-full" style="width:${stats.fillPct}%;"></div>
+                </div>
+              </div>
+              <div class="font-mono text-sm font-bold text-spruceInk tabular-nums shrink-0">
+                ${escapeText(formatPercent(stats.pct))}
+              </div>
+            </button>
+          `;
+        }).join(''));
+      }
+
+      function renderActiveThermometerAndConfig() {
+        const trk = getActiveTracker();
+        const stats = computeTracker(trk);
+        const sym = trk.currency || '$';
+
+        setText($('active-tracker-title'), trk.title);
+        setText($('active-tracker-subtitle'), trk.subtitle || 'Winter Carnival fundraising thermometer');
+        setText($('active-rule-pill'), trk.rule === 'paid' ? 'Paid Only' : 'Paid + Pledges');
+
+        setText($('headline-raised'), formatCurrency(stats.projected, sym));
+        setText($('headline-goal'), formatCurrency(stats.goal, sym));
+        setText($('headline-pct'), formatPercent(stats.pct));
+
+        setHtml($('thermometer-milestone-lines'), buildMilestoneMarkup(trk.milestones, stats.goal));
+        const fillEl = $('thermometer-fill');
+        if (fillEl) fillEl.style.height = `${stats.fillPct}%`;
+        setText($('thermometer-bulb-pct'), `${Math.round(stats.pct)}%`);
+
+        const calloutEl = $('live-callout');
+        if (calloutEl) {
+          const clampedCalloutPct = Math.max(4, Math.min(86, stats.fillPct));
+          calloutEl.style.bottom = `${clampedCalloutPct}%`;
+        }
+        setText($('live-callout-val'), formatCurrency(stats.projected, sym));
+
+        setText($('metric-paid'), formatCurrency(stats.paid, sym));
+        setText($('metric-pledges'), formatCurrency(stats.pledges, sym));
+        setText($('metric-remaining'), formatCurrency(stats.remaining, sym));
+
+        const cfgTitle = $('cfg-title');
+        const cfgCurrency = $('cfg-currency');
+        const cfgSubtitle = $('cfg-subtitle');
+        const cfgGoal = $('cfg-goal');
+        const cfgRule = $('cfg-rule');
+        const cfgMilestones = $('cfg-milestones');
+
+        if (cfgTitle && document.activeElement !== cfgTitle) cfgTitle.value = trk.title;
+        if (cfgCurrency && document.activeElement !== cfgCurrency) cfgCurrency.value = sym;
+        if (cfgSubtitle && document.activeElement !== cfgSubtitle) cfgSubtitle.value = trk.subtitle || '';
+        if (cfgGoal && document.activeElement !== cfgGoal) cfgGoal.value = String(stats.goal);
+        if (cfgRule && document.activeElement !== cfgRule) cfgRule.value = trk.rule;
+        if (cfgMilestones && document.activeElement !== cfgMilestones) {
+          cfgMilestones.value = (trk.milestones || []).join(', ');
+        }
+      }
+
+      function renderPrivateLedger() {
+        const trk = getActiveTracker();
+        const sym = trk.currency || '$';
+        const searchInput = $('ledger-search');
+        const query = ((searchInput && searchInput.value) || '').trim().toLowerCase();
+
+        document.querySelectorAll('.filter-chip').forEach((chip) => {
+          const isSel = chip.dataset.filter === ledgerFilter;
+          chip.className = isSel
+            ? 'filter-chip px-3 py-1 rounded-md text-xs font-semibold bg-ledgerSurface text-spruceInk shadow-2xs transition cursor-pointer'
+            : 'filter-chip px-3 py-1 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer';
+        });
+
+        const entries = (trk.entries || []).filter((e) => {
+          if (ledgerFilter !== 'all' && e.status !== ledgerFilter) return false;
+          if (!query) return true;
+          return e.name.toLowerCase().includes(query) || (e.note || '').toLowerCase().includes(query);
+        });
+
+        const rowsEl = $('ledger-rows');
+        const emptyEl = $('ledger-empty');
+
+        if (entries.length === 0) {
+          setHtml(rowsEl, '');
+          if (emptyEl) emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        if (emptyEl) emptyEl.classList.add('hidden');
+        setHtml(rowsEl, entries.map((e) => {
+          const isPaid = e.status === 'paid';
+          const badgeHtml = isPaid
+            ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-glacialLight text-glacial">Paid</span>`
+            : `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-pledgeSoft text-pledgeAmber">Will Pay Soon</span>`;
+
+          return `
+            <div class="p-3.5 bg-ledgerSurface hover:bg-ledgerBg/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-semibold text-xs sm:text-sm text-spruceInk truncate">${escapeText(e.name)}</span>
+                  ${badgeHtml}
+                  <span class="font-mono text-[11px] text-mutedPine">${escapeText(formatTimestamp(e.createdAt))}</span>
+                </div>
+                ${e.note ? `<p class="text-xs text-slatePine mt-1 truncate">${escapeText(e.note)}</p>` : ''}
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+                <span class="font-mono text-sm font-bold text-spruceInk tabular-nums">${escapeText(formatCurrency(e.amount, sym))}</span>
+                <button
+                  type="button"
+                  data-toggle-entry="${escapeText(e.id)}"
+                  class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-spruceInk transition cursor-pointer"
+                >
+                  ${isPaid ? 'Mark Pledge' : 'Mark Paid'}
+                </button>
+                <button
+                  type="button"
+                  data-delete-entry="${escapeText(e.id)}"
+                  class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slatePine hover:text-berry hover:bg-berry/10 transition cursor-pointer"
+                  title="Delete entry"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }).join(''));
+      }
+
+      function renderBoardPage() {
+        const grid = $('board-dynamic-grid');
+        if (!grid) return;
+
+        const count = state.trackers.length;
+        setText($('board-tracker-count'), String(count));
+        setText($('board-toggle-breakdown-btn'), state.boardShowBreakdown
+          ? 'Paid / Pledge Split: On'
+          : 'Paid / Pledge Split: Off');
+
+        const effectiveDensity = state.boardDensity === 'auto'
+          ? (count >= 5 ? 'compact' : 'detailed')
+          : state.boardDensity;
+
+        document.querySelectorAll('.board-density-btn').forEach((btn) => {
+          const isSel = btn.dataset.boardDensity === state.boardDensity;
+          btn.className = isSel
+            ? 'board-density-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-ledgerSurface text-spruceInk shadow-2xs transition cursor-pointer'
+            : 'board-density-btn px-2.5 py-1 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer';
+        });
+
+        grid.className = `grid gap-5 ${getDynamicGridColsClass(count, effectiveDensity)}`;
+        const isCompact = effectiveDensity === 'compact';
+
+        setHtml(grid, state.trackers.map((trk) => {
+          const stats = computeTracker(trk);
+          const sym = trk.currency || '$';
+          const tubeHeight = isCompact ? 'h-32' : (count <= 2 ? 'h-56' : 'h-44');
+          const tubeWidth = isCompact ? 'w-8' : 'w-11';
+
+          const breakdownHtml = (!isCompact && state.boardShowBreakdown)
+            ? `
+              <div class="grid grid-cols-2 gap-2 w-full pt-3 border-t border-hairline text-left text-xs">
+                <div class="p-2 rounded-lg bg-ledgerBg border border-hairline">
+                  <div class="text-[10px] uppercase tracking-wider font-semibold text-glacial">Paid</div>
+                  <div class="font-mono font-bold text-spruceInk tabular-nums mt-0.5">${escapeText(formatCurrency(stats.paid, sym))}</div>
+                </div>
+                <div class="p-2 rounded-lg bg-ledgerBg border border-hairline">
+                  <div class="text-[10px] uppercase tracking-wider font-semibold text-pledgeAmber">Will Pay Soon</div>
+                  <div class="font-mono font-bold text-spruceInk tabular-nums mt-0.5">${escapeText(formatCurrency(stats.pledges, sym))}</div>
+                </div>
+              </div>
+            `
+            : '';
+
+          return `
+            <div class="bg-ledgerSurface border border-hairline rounded-xl shadow-ledger p-5 flex flex-col items-center justify-between gap-4">
+              <div class="w-full text-center">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-glacial">
+                  ${trk.rule === 'paid' ? 'Paid Only' : 'Paid + Pledges'}
+                </div>
+                <h3 class="font-serif ${isCompact ? 'text-lg' : 'text-xl'} font-bold text-spruceInk mt-0.5 truncate">
+                  ${escapeText(trk.title)}
+                </h3>
+                ${(!isCompact && trk.subtitle) ? `<p class="text-xs text-slatePine truncate mt-0.5">${escapeText(trk.subtitle)}</p>` : ''}
+              </div>
+
+              <div class="relative ${tubeWidth} ${tubeHeight} rounded-t-full bg-ledgerBg border-2 border-spruceInk/25 overflow-hidden flex items-end my-1">
+                ${isCompact ? '' : buildMilestoneMarkup(trk.milestones, stats.goal)}
+                <div class="thermometer-fill w-full" style="height: ${stats.fillPct}%;"></div>
+              </div>
+
+              <div class="w-full text-center space-y-1">
+                <div class="font-mono ${isCompact ? 'text-xl' : 'text-2xl'} font-bold text-berry tabular-nums">
+                  ${escapeText(formatCurrency(stats.projected, sym))}
+                </div>
+                <div class="font-mono text-xs text-slatePine tabular-nums">
+                  of ${escapeText(formatCurrency(stats.goal, sym))} • <strong class="text-spruceInk">${escapeText(formatPercent(stats.pct))}</strong>
+                </div>
+              </div>
+
+              ${breakdownHtml}
+
+              <button
+                type="button"
+                data-board-select-edit="${escapeText(trk.id)}"
+                class="w-full py-1.5 px-3 rounded-lg bg-ledgerBg hover:bg-ledgerSubtle border border-hairline text-xs font-semibold text-spruceInk transition cursor-pointer"
+              >
+                Manage in Trackers
+              </button>
+            </div>
+          `;
+        }).join(''));
+      }
+
+      function renderBackupTextarea() {
+        const ta = $('settings-json-backup');
+        if (ta && document.activeElement !== ta) {
+          ta.value = JSON.stringify(state, null, 2);
+        }
+      }
+
+      function renderStageViews() {
+        const active = getActiveTracker();
+        const stats = computeTracker(active);
+        const sym = active.currency || '$';
+
+        setText($('stage-single-rule'), active.rule === 'paid' ? 'Paid Only' : 'Paid + Will Pay Soon');
+        setText($('stage-single-title'), active.title);
+        setText($('stage-single-subtitle'), active.subtitle || '');
+        setText($('stage-single-amount'), formatCurrency(stats.projected, sym));
+        setText($('stage-single-goal-line'), `of ${formatCurrency(stats.goal, sym)} • ${formatPercent(stats.pct)}`);
+
+        const singleFill = $('stage-single-fill');
+        if (singleFill) singleFill.style.height = `${stats.fillPct}%`;
+        setText($('stage-single-bulb-pct'), `${Math.round(stats.pct)}%`);
+        setHtml($('stage-single-milestones'), buildMilestoneMarkup(active.milestones, stats.goal));
+
+        const count = state.trackers.length;
+        setText($('stage-all-count'), String(count));
+        const allGrid = $('stage-all-grid');
+        if (!allGrid) return;
+
+        const stageDensity = count >= 5 ? 'compact' : 'detailed';
+        allGrid.className = `grid gap-6 my-auto w-full max-w-7xl mx-auto ${getDynamicGridColsClass(count, stageDensity)}`;
+
+        setHtml(allGrid, state.trackers.map((trk) => {
+          const s = computeTracker(trk);
+          const cSym = trk.currency || '$';
+          const hClass = count >= 5 ? 'h-36' : 'h-52';
+          return `
+            <div class="bg-ledgerSurface border border-hairline rounded-2xl shadow-ledger p-6 flex flex-col items-center justify-between gap-4">
+              <div class="text-center w-full">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-glacial">
+                  ${trk.rule === 'paid' ? 'Paid Only' : 'Paid + Pledges'}
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-spruceInk mt-1 truncate">${escapeText(trk.title)}</h3>
+              </div>
+
+              <div class="relative w-12 ${hClass} rounded-t-full bg-ledgerBg border-2 border-spruceInk/25 overflow-hidden flex items-end">
+                ${buildMilestoneMarkup(trk.milestones, s.goal)}
+                <div class="stage-thermometer-fill w-full" style="height:${s.fillPct}%;"></div>
+              </div>
+
+              <div class="text-center">
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-berry tabular-nums">${escapeText(formatCurrency(s.projected, cSym))}</div>
+                <div class="font-mono text-xs sm:text-sm text-slatePine tabular-nums mt-0.5">
+                  of ${escapeText(formatCurrency(s.goal, cSym))} • <strong class="text-spruceInk">${escapeText(formatPercent(s.pct))}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join(''));
+      }
+
+      function enterStage(mode) {
+        stageMode = mode;
+        document.body.classList.add('stage-locked');
+        const singleEl = $('single-stage');
+        const allEl = $('all-stage');
+        if (singleEl) singleEl.classList.toggle('open', mode === 'single');
+        if (allEl) allEl.classList.toggle('open', mode === 'all');
+        renderStageViews();
+      }
+
+      function exitStage() {
+        stageMode = null;
+        document.body.classList.remove('stage-locked');
+        const singleEl = $('single-stage');
+        const allEl = $('all-stage');
+        if (singleEl) singleEl.classList.remove('open');
+        if (allEl) allEl.classList.remove('open');
+      }
+
+      function checkGoalMilestoneNotice(trk, prevPct, nextPct) {
+        const notice = $('goal-notice');
+        const noticeText = $('goal-notice-text');
+        if (!notice || !noticeText) return;
+        if (prevPct < 100 && nextPct >= 100) {
+          setText(noticeText, `"${trk.title}" has reached 100% of its target goal!`);
+          notice.classList.remove('hidden');
+        }
+      }
+
+      /**
+       * Defensive top-level render function wrapped in try/catch so a single
+       * section error never blanks the entire application.
+       */
+      function renderApp() {
+        try {
+          syncEnvironmentClasses();
+          renderWinterSprites();
+          renderPageNavigation();
+          renderTrackerTabsAndRollup();
+          renderSimultaneousStrip();
+          renderActiveThermometerAndConfig();
+          renderPrivateLedger();
+          renderBoardPage();
+          renderBackupTextarea();
+          renderStageViews();
+        } catch (err) {
+          console.error('Render error:', err);
+          showRuntimeError(err && err.message ? err.message : 'Error rendering view.');
+        }
+      }
+
+      function syncEntryStatusButtons() {
+        const isPaid = entryStatus === 'paid';
+        const paidBtn = $('status-paid-btn');
+        const pledgeBtn = $('status-pledge-btn');
+        if (paidBtn) {
+          paidBtn.className = isPaid
+            ? 'entry-status-btn py-1.5 px-2 rounded-md text-xs font-semibold bg-glacial text-white transition cursor-pointer'
+            : 'entry-status-btn py-1.5 px-2 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer';
+        }
+        if (pledgeBtn) {
+          pledgeBtn.className = !isPaid
+            ? 'entry-status-btn py-1.5 px-2 rounded-md text-xs font-semibold bg-pledgeAmber text-white transition cursor-pointer'
+            : 'entry-status-btn py-1.5 px-2 rounded-md text-xs font-medium text-slatePine hover:text-spruceInk transition cursor-pointer';
+        }
+      }
+
+      function createNewTracker() {
+        const idx = state.trackers.length + 1;
+        const newTrk = sanitizeTracker({
+          title: `Carnival Booth ${idx}`,
+          subtitle: 'Winter festival fundraising drive',
+          currency: '$',
+          goal: 2500,
+          rule: 'all',
+          milestones: [625, 1250, 1875],
+          entries: []
+        }, idx);
+        state.trackers.push(newTrk);
+        state.activeId = newTrk.id;
+        saveState();
+        renderApp();
+        notify(`Created "${newTrk.title}"`);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function bindEvents() {
+        const dismissErrBtn = $('dismiss-runtime-error-btn');
+        if (dismissErrBtn) {
+          dismissErrBtn.addEventListener('click', () => {
+            const b = $('runtime-error-banner');
+            if (b) b.classList.add('hidden');
+          });
+        }
+
+        document.querySelectorAll('.page-nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetPage = btn.dataset.page;
+            if (['trackers', 'board', 'settings'].includes(targetPage)) {
+              state.activePage = targetPage;
+              saveState();
+              renderApp();
+            }
+          });
+        });
+
+        const jumpBoardBtn = $('jump-to-board-btn');
+        if (jumpBoardBtn) {
+          jumpBoardBtn.addEventListener('click', () => {
+            state.activePage = 'board';
+            saveState();
+            renderApp();
+          });
+        }
+
+        const simToggleBtn = $('toggle-simultaneous-btn');
+        if (simToggleBtn) {
+          simToggleBtn.addEventListener('click', () => {
+            state.showSimultaneousInTrackers = !state.showSimultaneousInTrackers;
+            saveState();
+            renderSimultaneousStrip();
+          });
+        }
+
+        const simGrid = $('simultaneous-trackers-grid');
+        if (simGrid) {
+          simGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('[data-focus-tracker]');
+            if (!card) return;
+            state.activeId = card.dataset.focusTracker;
+            saveState();
+            renderApp();
+          });
+        }
+
+        const tabsEl = $('tracker-tabs');
+        if (tabsEl) {
+          tabsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-select-tracker]');
+            if (!btn) return;
+            state.activeId = btn.dataset.selectTracker;
+            saveState();
+            renderApp();
+          });
+        }
+
+        const addTrackerBtn = $('add-tracker-btn');
+        if (addTrackerBtn) addTrackerBtn.addEventListener('click', createNewTracker);
+
+        const headerAddTrackerBtn = $('header-add-tracker-btn');
+        if (headerAddTrackerBtn) headerAddTrackerBtn.addEventListener('click', createNewTracker);
+
+        const boardAddTrackerBtn = $('board-add-tracker-btn');
+        if (boardAddTrackerBtn) boardAddTrackerBtn.addEventListener('click', createNewTracker);
+
+        const deleteTrackerBtn = $('delete-tracker-btn');
+        if (deleteTrackerBtn) {
+          deleteTrackerBtn.addEventListener('click', () => {
+            if (state.trackers.length <= 1) return;
+            const active = getActiveTracker();
+            askConfirm(
+              'Delete Tracker',
+              `Delete "${active.title}" and its ${active.entries.length} ledger entries?`,
+              () => {
+                state.trackers = state.trackers.filter((t) => t.id !== active.id);
+                state.activeId = state.trackers[0].id;
+                saveState();
+                renderApp();
+                notify(`Deleted "${active.title}"`, 'warn');
+              }
+            );
+          });
+        }
+
+        const saveConfigBtn = $('save-config-btn');
+        if (saveConfigBtn) {
+          saveConfigBtn.addEventListener('click', () => {
+            const trk = getActiveTracker();
+            const cfgTitle = $('cfg-title');
+            const cfgCurrency = $('cfg-currency');
+            const cfgSubtitle = $('cfg-subtitle');
+            const cfgGoal = $('cfg-goal');
+            const cfgRule = $('cfg-rule');
+            const cfgMilestones = $('cfg-milestones');
+
+            const title = ((cfgTitle && cfgTitle.value) || '').trim();
+            const currency = ((cfgCurrency && cfgCurrency.value) || '$').trim().slice(0, 5) || '$';
+            const subtitle = ((cfgSubtitle && cfgSubtitle.value) || '').trim();
+            const goal = Number(cfgGoal && cfgGoal.value);
+            const rule = cfgRule && cfgRule.value === 'paid' ? 'paid' : 'all';
+            const milestones = parseMilestones(cfgMilestones && cfgMilestones.value);
+
+            if (!title) {
+              notify('Please enter a tracker name', 'warn');
+              return;
+            }
+            if (!Number.isFinite(goal) || goal <= 0) {
+              notify('Target goal must be greater than 0', 'warn');
+              return;
+            }
+
+            trk.title = title;
+            trk.currency = currency;
+            trk.subtitle = subtitle;
+            trk.goal = goal;
+            trk.rule = rule;
+            trk.milestones = milestones;
+            saveState();
+            renderApp();
+            notify(`Saved settings for "${trk.title}"`);
+          });
+        }
+
+        document.querySelectorAll('.goal-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const preset = Number(btn.dataset.goalPreset);
+            const cfgGoal = $('cfg-goal');
+            if (Number.isFinite(preset) && preset > 0 && cfgGoal) {
+              cfgGoal.value = String(preset);
+              if (saveConfigBtn) saveConfigBtn.click();
+            }
+          });
+        });
+
+        const statusPaidBtn = $('status-paid-btn');
+        const statusPledgeBtn = $('status-pledge-btn');
+        if (statusPaidBtn) {
+          statusPaidBtn.addEventListener('click', () => {
+            entryStatus = 'paid';
+            syncEntryStatusButtons();
+          });
+        }
+        if (statusPledgeBtn) {
+          statusPledgeBtn.addEventListener('click', () => {
+            entryStatus = 'will_pay_soon';
+            syncEntryStatusButtons();
+          });
+        }
+
+        const entryForm = $('entry-form');
+        if (entryForm) {
+          entryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const trk = getActiveTracker();
+            const prevPct = computeTracker(trk).pct;
+            const nameInput = $('entry-name');
+            const amtInput = $('entry-amount');
+            const noteInput = $('entry-note');
+            const errEl = $('entry-error');
+
+            const name = ((nameInput && nameInput.value) || '').trim();
+            const amount = Number(amtInput && amtInput.value);
+            const note = ((noteInput && noteInput.value) || '').trim();
+
+            if (!name) {
+              setText(errEl, 'Please enter a donor or source name.');
+              if (errEl) errEl.classList.remove('hidden');
+              return;
+            }
+            if (!Number.isFinite(amount) || amount <= 0) {
+              setText(errEl, 'Please enter a valid positive amount.');
+              if (errEl) errEl.classList.remove('hidden');
+              return;
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+            trk.entries.unshift(makeEntry(name, amount, entryStatus, note));
+            saveState();
+
+            const nextPct = computeTracker(trk).pct;
+            if (nameInput) nameInput.value = '';
+            if (amtInput) amtInput.value = '';
+            if (noteInput) noteInput.value = '';
+            renderApp();
+            checkGoalMilestoneNotice(trk, prevPct, nextPct);
+            notify(`Recorded ${formatCurrency(amount, trk.currency)} (${entryStatus === 'paid' ? 'Paid' : 'Will Pay Soon'})`);
+          });
+        }
+
+        document.querySelectorAll('.filter-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const f = chip.dataset.filter;
+            if (['all', 'paid', 'will_pay_soon'].includes(f)) {
+              ledgerFilter = f;
+              renderPrivateLedger();
+            }
+          });
+        });
+
+        const searchInput = $('ledger-search');
+        if (searchInput) searchInput.addEventListener('input', renderPrivateLedger);
+
+        const rowsEl = $('ledger-rows');
+        if (rowsEl) {
+          rowsEl.addEventListener('click', (e) => {
+            const trk = getActiveTracker();
+            const toggleBtn = e.target.closest('[data-toggle-entry]');
+            if (toggleBtn) {
+              const id = toggleBtn.dataset.toggleEntry;
+              const entry = trk.entries.find((item) => item.id === id);
+              if (entry) {
+                entry.status = entry.status === 'paid' ? 'will_pay_soon' : 'paid';
+                saveState();
+                renderApp();
+                notify(`Marked "${entry.name}" as ${entry.status === 'paid' ? 'Paid' : 'Will Pay Soon'}`);
+              }
+              return;
+            }
+
+            const delBtn = e.target.closest('[data-delete-entry]');
+            if (delBtn) {
+              const id = delBtn.dataset.deleteEntry;
+              trk.entries = trk.entries.filter((item) => item.id !== id);
+              saveState();
+              renderApp();
+              notify('Removed ledger entry', 'warn');
+            }
+          });
+        }
+
+        const clearLedgerBtn = $('clear-tracker-ledger-btn');
+        if (clearLedgerBtn) {
+          clearLedgerBtn.addEventListener('click', () => {
+            const trk = getActiveTracker();
+            if (!trk.entries.length) return;
+            askConfirm(
+              'Clear Ledger Entries',
+              `Remove all ${trk.entries.length} entries from "${trk.title}"?`,
+              () => {
+                trk.entries = [];
+                saveState();
+                renderApp();
+                notify(`Cleared ledger for "${trk.title}"`, 'warn');
+              }
+            );
+          });
+        }
+
+        const exportCsvBtn = $('export-csv-btn');
+        if (exportCsvBtn) {
+          exportCsvBtn.addEventListener('click', () => {
+            try {
+              const trk = getActiveTracker();
+              const header = ['Name', 'Amount', 'Status', 'Note', 'Timestamp'];
+              const lines = [header.join(',')];
+              (trk.entries || []).forEach((item) => {
+                const row = [
+                  item.name,
+                  item.amount,
+                  item.status === 'paid' ? 'Paid' : 'Will Pay Soon',
+                  item.note || '',
+                  item.createdAt || ''
+                ].map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`);
+                lines.push(row.join(','));
+              });
+              const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `${trk.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-ledger.csv`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              notify('Exported CSV ledger');
+            } catch (err) {
+              console.warn('CSV export error:', err);
+              notify('Could not export CSV in this environment', 'warn');
+            }
+          });
+        }
+
+        const exportJsonBtn = $('export-json-backup-btn');
+        if (exportJsonBtn) {
+          exportJsonBtn.addEventListener('click', () => {
+            try {
+              const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8;' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'winter-carnival-thermometers-backup.json';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              notify('Downloaded JSON backup');
+            } catch (err) {
+              console.warn('JSON export error:', err);
+              notify('Could not download JSON in this environment', 'warn');
+            }
+          });
+        }
+
+        const copyJsonBtn = $('copy-json-backup-btn');
+        if (copyJsonBtn) {
+          copyJsonBtn.addEventListener('click', () => {
+            const ta = $('settings-json-backup');
+            const ok = copyToClipboard((ta && ta.value) || JSON.stringify(state, null, 2));
+            notify(ok ? 'Copied JSON backup to clipboard' : 'Select and copy JSON manually', ok ? 'info' : 'warn');
+          });
+        }
+
+        const restoreJsonBtn = $('restore-json-backup-btn');
+        if (restoreJsonBtn) {
+          restoreJsonBtn.addEventListener('click', () => {
+            const ta = $('settings-json-backup');
+            const raw = ((ta && ta.value) || '').trim();
+            if (!raw) {
+              notify('Paste a valid JSON snapshot first', 'warn');
+              return;
+            }
+            try {
+              const parsed = JSON.parse(raw);
+              state = buildNormalizedState(parsed);
+              saveState();
+              renderApp();
+              notify('Restored state from JSON snapshot');
+            } catch (_) {
+              notify('Invalid JSON format', 'warn');
+            }
+          });
+        }
+
+        document.querySelectorAll('.board-density-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.boardDensity = btn.dataset.boardDensity || 'auto';
+            saveState();
+            renderBoardPage();
+          });
+        });
+
+        const boardBreakdownBtn = $('board-toggle-breakdown-btn');
+        if (boardBreakdownBtn) {
+          boardBreakdownBtn.addEventListener('click', () => {
+            state.boardShowBreakdown = !state.boardShowBreakdown;
+            saveState();
+            renderBoardPage();
+          });
+        }
+
+        const boardLaunchGridBtn = $('board-launch-stage-grid-btn');
+        if (boardLaunchGridBtn) boardLaunchGridBtn.addEventListener('click', () => enterStage('all'));
+
+        const boardGrid = $('board-dynamic-grid');
+        if (boardGrid) {
+          boardGrid.addEventListener('click', (e) => {
+            const editBtn = e.target.closest('[data-board-select-edit]');
+            if (!editBtn) return;
+            state.activeId = editBtn.dataset.boardSelectEdit;
+            state.activePage = 'trackers';
+            saveState();
+            renderApp();
+          });
+        }
+
+        document.querySelectorAll('.theme-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const choice = card.dataset.themeChoice;
+            if (VALID_THEMES.includes(choice)) {
+              state.theme = choice;
+              saveState();
+              renderApp();
+              notify(`Theme switched to ${THEME_LABELS[choice]}`);
+            }
+          });
+        });
+
+        const spriteModeSelect = $('setting-sprite-mode');
+        if (spriteModeSelect) {
+          spriteModeSelect.addEventListener('change', () => {
+            state.spriteMode = spriteModeSelect.value;
+            saveState();
+            renderApp();
+          });
+        }
+
+        document.querySelectorAll('.sprite-density-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const d = btn.dataset.spriteDensity;
+            if (['sparse', 'balanced', 'rich'].includes(d)) {
+              state.spriteDensity = d;
+              saveState();
+              renderApp();
+            }
+          });
+        });
+
+        const spriteDriftBtn = $('setting-sprite-drift-btn');
+        if (spriteDriftBtn) {
+          spriteDriftBtn.addEventListener('click', () => {
+            state.spriteDrift = !state.spriteDrift;
+            saveState();
+            renderApp();
+          });
+        }
+
+        const snowBtn = $('setting-snow-btn');
+        if (snowBtn) {
+          snowBtn.addEventListener('click', () => {
+            state.snowEnabled = !state.snowEnabled;
+            saveState();
+            renderApp();
+          });
+        }
+
+        const reducedMotionBtn = $('setting-reduced-motion-btn');
+        if (reducedMotionBtn) {
+          reducedMotionBtn.addEventListener('click', () => {
+            state.reducedMotion = !state.reducedMotion;
+            saveState();
+            renderApp();
+          });
+        }
+
+        const stageActiveBtn = $('stage-active-btn');
+        const stageAllBtn = $('stage-all-btn');
+        const settingsStageActiveBtn = $('settings-stage-active-btn');
+        const settingsStageGridBtn = $('settings-stage-grid-btn');
+        const closeStageSingleBtn = $('close-stage-single-btn');
+        const closeStageAllBtn = $('close-stage-all-btn');
+
+        if (stageActiveBtn) stageActiveBtn.addEventListener('click', () => enterStage('single'));
+        if (stageAllBtn) stageAllBtn.addEventListener('click', () => enterStage('all'));
+        if (settingsStageActiveBtn) settingsStageActiveBtn.addEventListener('click', () => enterStage('single'));
+        if (settingsStageGridBtn) settingsStageGridBtn.addEventListener('click', () => enterStage('all'));
+        if (closeStageSingleBtn) closeStageSingleBtn.addEventListener('click', exitStage);
+        if (closeStageAllBtn) closeStageAllBtn.addEventListener('click', exitStage);
+
+        const stageSingleRuleBtn = $('stage-single-rule-btn');
+        if (stageSingleRuleBtn) {
+          stageSingleRuleBtn.addEventListener('click', () => {
+            const trk = getActiveTracker();
+            trk.rule = trk.rule === 'paid' ? 'all' : 'paid';
+            saveState();
+            renderApp();
+          });
+        }
+
+        const resetDemoBtn = $('reset-demo-btn');
+        if (resetDemoBtn) {
+          resetDemoBtn.addEventListener('click', () => {
+            askConfirm(
+              'Reset Sample Trackers',
+              'Restore the three default Winter Carnival trackers and sample entries?',
+              () => {
+                const keepTheme = state.theme;
+                const keepSpriteMode = state.spriteMode;
+                const keepSpriteDensity = state.spriteDensity;
+                state = createSampleState();
+                state.theme = keepTheme;
+                state.spriteMode = keepSpriteMode;
+                state.spriteDensity = keepSpriteDensity;
+                saveState();
+                renderApp();
+                notify('Restored sample Winter Carnival trackers');
+              }
+            );
+          });
+        }
+
+        const dismissGoalBtn = $('dismiss-goal-notice-btn');
+        if (dismissGoalBtn) {
+          dismissGoalBtn.addEventListener('click', () => {
+            const notice = $('goal-notice');
+            if (notice) notice.classList.add('hidden');
+          });
+        }
+
+        const openIntegrations = () => {
+          const modal = $('integrations-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        };
+        const closeIntegrations = () => {
+          const modal = $('integrations-modal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        };
+
+        const openIntBtn = $('open-integrations-btn');
+        const setOpenIntBtn = $('setting-open-integrations-btn');
+        const setModalBtn = $('settings-open-modal-btn');
+        const closeIntBtn = $('close-integrations-btn');
+
+        if (openIntBtn) openIntBtn.addEventListener('click', openIntegrations);
+        if (setOpenIntBtn) setOpenIntBtn.addEventListener('click', openIntegrations);
+        if (setModalBtn) setModalBtn.addEventListener('click', openIntegrations);
+        if (closeIntBtn) closeIntBtn.addEventListener('click', closeIntegrations);
+
+        const copyScriptBtn = $('copy-script-btn');
+        if (copyScriptBtn) {
+          copyScriptBtn.addEventListener('click', () => {
+            const codeEl = $('apps-script-code');
+            const ok = copyToClipboard((codeEl && codeEl.textContent) || '');
+            notify(ok ? 'Copied Apps Script snippet' : 'Select and copy the script from the box', ok ? 'info' : 'warn');
+          });
+        }
+
+        const importCsvBtn = $('import-csv-btn');
+        if (importCsvBtn) {
+          importCsvBtn.addEventListener('click', () => {
+            const ta = $('csv-import-textarea');
+            const raw = ((ta && ta.value) || '').trim();
+            if (!raw) {
+              notify('Paste CSV rows first', 'warn');
+              return;
+            }
+            const trk = getActiveTracker();
+            let imported = 0;
+            raw.split(/\r?\n/).forEach((line) => {
+              const trimmed = line.trim();
+              if (!trimmed) return;
+              const cols = trimmed.split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
+              const name = cols[0] || 'Imported Donor';
+              const amt = Number(cols[1]);
+              if (!Number.isFinite(amt) || amt <= 0) return;
+              const st = normalizeStatus(cols[2] || 'paid');
+              const note = cols[3] || '';
+              trk.entries.unshift(makeEntry(name, amt, st, note));
+              imported += 1;
+            });
+            if (imported > 0) {
+              saveState();
+              if (ta) ta.value = '';
+              closeIntegrations();
+              renderApp();
+              notify(`Imported ${imported} entries into "${trk.title}"`);
+            } else {
+              notify('No valid rows found (expected: Name, Amount, Status, Note)', 'warn');
+            }
+          });
+        }
+
+        const confirmCancelBtn = $('confirm-cancel-btn');
+        const confirmOkBtn = $('confirm-ok-btn');
+        if (confirmCancelBtn) confirmCancelBtn.addEventListener('click', closeConfirm);
+        if (confirmOkBtn) {
+          confirmOkBtn.addEventListener('click', () => {
+            const fn = confirmAction;
+            closeConfirm();
+            if (typeof fn === 'function') fn();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) || '';
+          const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+          if (e.key === 'Escape') {
+            closeConfirm();
+            closeIntegrations();
+            if (stageMode) exitStage();
+            return;
+          }
+          if (!isTyping && (e.key === 'f' || e.key === 'F')) {
+            e.preventDefault();
+            if (stageMode === 'single') exitStage();
+            else enterStage('single');
+          }
+        });
+      }
+
+      function initSnowCanvas() {
+        try {
+          const canvas = $('snow-canvas');
+          if (!canvas || !canvas.getContext) return;
+          const ctx = canvas.getContext('2d');
+          let flakes = [];
+          let w = 0;
+          let h = 0;
+
+          function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            const count = Math.min(48, Math.max(18, Math.floor((w * h) / 42000)));
+            flakes = Array.from({ length: count }, () => ({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1.2 + Math.random() * 2.2,
+              vy: 0.35 + Math.random() * 0.65,
+              vx: -0.25 + Math.random() * 0.5,
+              alpha: 0.14 + Math.random() * 0.22
+            }));
+          }
+
+          window.addEventListener('resize', resize);
+          resize();
+
+          function step() {
+            try {
+              ctx.clearRect(0, 0, w, h);
+              if (state.snowEnabled && !state.reducedMotion) {
+                const rgb = getComputedStyle(document.body).getPropertyValue('--snow-rgb').trim() || '16, 35, 42';
+                for (const f of flakes) {
+                  f.y += f.vy;
+                  f.x += f.vx;
+                  if (f.y > h + 8) {
+                    f.y = -8;
+                    f.x = Math.random() * w;
+                  }
+                  if (f.x < -10) f.x = w + 10;
+                  if (f.x > w + 10) f.x = -10;
+                  ctx.beginPath();
+                  ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                  ctx.fillStyle = `rgba(${rgb}, ${f.alpha})`;
+                  ctx.fill();
+                }
+              }
+            } catch (_) {}
+            requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        } catch (err) {
+          console.warn('Snow canvas init warning:', err);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          syncEntryStatusButtons();
+          bindEvents();
+          initSnowCanvas();
+          renderApp();
+        } catch (err) {
+          console.error('Initialization error:', err);
+          showRuntimeError(err && err.message ? err.message : 'Failed to initialize application.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
